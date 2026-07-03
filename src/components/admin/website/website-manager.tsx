@@ -151,21 +151,23 @@ export function WebsiteManager({
           {/* Tabs */}
           <div className="px-4 lg:px-6">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="mb-6 flex-wrap h-auto gap-1">
-                <TabsTrigger value="products">Products</TabsTrigger>
-                <TabsTrigger value="orbit">Orbit</TabsTrigger>
-                <TabsTrigger value="marquee">Marquee</TabsTrigger>
-                <TabsTrigger value="services">Services</TabsTrigger>
-                <TabsTrigger value="community">WhatsApp Community</TabsTrigger>
-                <TabsTrigger value="contact">Global Contact</TabsTrigger>
-                <TabsTrigger value="tools">Tools Page</TabsTrigger>
-                <TabsTrigger value="referral">Referral</TabsTrigger>
-                <TabsTrigger value="privacy">Privacy</TabsTrigger>
-                <TabsTrigger value="faq">FAQ</TabsTrigger>
-                <TabsTrigger value="about">About</TabsTrigger>
-                <TabsTrigger value="howPricesAreLower">How It Works</TabsTrigger>
-                <TabsTrigger value="footer">Footer</TabsTrigger>
-              </TabsList>
+              <div className="w-full overflow-x-auto pb-1 scrollbar-none">
+                <TabsList className="inline-flex w-max gap-1 p-1 mb-6 h-auto">
+                  <TabsTrigger value="products">Products</TabsTrigger>
+                  <TabsTrigger value="orbit">Orbit</TabsTrigger>
+                  <TabsTrigger value="marquee">Marquee</TabsTrigger>
+                  <TabsTrigger value="services">Services</TabsTrigger>
+                  <TabsTrigger value="community">WhatsApp Community</TabsTrigger>
+                  <TabsTrigger value="contact">Global Contact</TabsTrigger>
+                  <TabsTrigger value="tools">Tools Page</TabsTrigger>
+                  <TabsTrigger value="referral">Referral</TabsTrigger>
+                  <TabsTrigger value="privacy">Privacy</TabsTrigger>
+                  <TabsTrigger value="faq">FAQ</TabsTrigger>
+                  <TabsTrigger value="about">About</TabsTrigger>
+                  <TabsTrigger value="howPricesAreLower">How It Works</TabsTrigger>
+                  <TabsTrigger value="footer">Footer</TabsTrigger>
+                </TabsList>
+              </div>
 
               <TabsContent value="products">
                 <ProductLibraryTab initialProducts={products} />

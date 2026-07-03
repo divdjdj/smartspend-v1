@@ -48,9 +48,15 @@ export async function PUT(req: Request) {
       const allProducts = await ProductIcon.find().lean();
       const nameToIdMap = new Map(allProducts.map((p) => [p.name.toLowerCase(), p._id.toString()]));
 
-      const getIds = (list: { name: string }[]) =>
+      const getIds = (list: { name: string; slug?: string }[]) =>
         list
-          .map((item) => nameToIdMap.get(item.name.toLowerCase()))
+          .map((item) => {
+            if (item.slug) {
+              const bySlug = allProducts.find(p => p.slug?.toLowerCase() === item.slug?.toLowerCase());
+              if (bySlug) return bySlug._id.toString();
+            }
+            return nameToIdMap.get(item.name.toLowerCase());
+          })
           .filter((id): id is string => !!id);
 
       const defaultOrbitInner = getIds(ORBIT_INNER);

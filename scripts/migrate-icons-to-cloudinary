@@ -103,15 +103,69 @@ async function main() {
 
   await connectDB();
 
-  // Load all products indexed by slug for fast lookup
+  // Load all products
   const allProducts = await ProductIcon.find().lean();
-  const bySlug = new Map<string, typeof allProducts[0]>();
-  for (const p of allProducts) {
-    bySlug.set((p as { slug?: string }).slug?.toLowerCase() || '', p);
-  }
 
   const stats = { uploaded: 0, skipped: 0, errors: 0 };
   const results: { file: string; status: string; reason?: string; url?: string }[] = [];
+
+  // Manual mapping from filename stem to product rules (slug or name)
+  const MANUAL_MAPPINGS: Record<string, { slug?: string; name?: string }[]> = {
+    'adobe-cc': [{ slug: 'adobecreativecloud' }, { name: 'Adobe CC' }, { name: 'Adobe Creative Cloud' }],
+    'canva-pro': [{ slug: 'canva' }, { name: 'Canva Pro' }],
+    'canva-business': [{ name: 'Canva Business' }, { name: 'Canva Business + Leonardo AI' }],
+    'chatgpt-plus': [{ name: 'ChatGPT Plus' }, { slug: 'openai' }],
+    'chatgpt-pro': [{ name: 'ChatGPT Pro' }],
+    'chatgpt': [{ name: 'ChatGPT Plus' }],
+    'claude-pro': [{ name: 'Claude Pro' }, { name: 'Claude AI' }, { slug: 'anthropic' }],
+    'claude': [{ name: 'Claude Credits' }, { name: 'Claude AI' }, { slug: 'anthropic' }],
+    'cursor-pro': [{ name: 'Cursor Pro' }, { slug: 'cursor' }],
+    'gemini-pro': [{ name: 'Gemini Pro' }, { name: 'Google Gemini' }, { slug: 'googlegemini' }],
+    'gemini-icon': [{ name: 'Gemini Pro' }, { name: 'Google Gemini' }, { slug: 'googlegemini' }],
+    'gemini': [{ name: 'Gemini Pro' }, { name: 'Google Gemini' }, { slug: 'googlegemini' }],
+    'github-copilot': [{ name: 'GitHub Copilot' }, { slug: 'github' }],
+    'githubcopilot': [{ name: 'GitHub Copilot' }, { slug: 'github' }],
+    'linkedin-premium': [{ name: 'LinkedIn Premium' }, { slug: 'linkedin' }],
+    'lovable-pro': [{ name: 'Lovable Pro' }, { name: 'Lovable Pro / Lite' }, { name: 'Lovable Credits' }, { slug: 'lovable' }],
+    'ms-office': [{ name: 'Microsoft Office' }, { slug: 'microsoftoffice' }],
+    'notion-business': [{ name: 'Notion Business' }, { name: 'Notion Business + AI' }, { name: 'Notion Business +AI' }, { slug: 'notion' }],
+    'supabase-pro': [{ name: 'Supabase Pro' }, { slug: 'supabase' }],
+    'whisper-flow': [{ name: 'Wispr Flow' }, { slug: 'wispr' }],
+    'gamma-pro': [{ name: 'Gamma Pro' }, { name: 'Gamma' }, { slug: 'gamma' }],
+    'apify-credits': [{ name: 'Apify Credits' }, { slug: 'apify' }],
+    'aws-credits': [{ name: 'AWS Credits' }, { slug: 'amazonwebservices' }],
+    'elements': [{ name: 'Envato' }, { name: 'Envato Elements' }, { slug: 'envato' }],
+  };
+
+  const getMatchesForStem = (s: string) => {
+    const list: typeof allProducts = [];
+    const manual = MANUAL_MAPPINGS[s];
+    
+    // 1. Check manual mappings
+    if (manual) {
+      for (const rule of manual) {
+        for (const p of allProducts) {
+          if (rule.name && p.name?.toLowerCase() === rule.name.toLowerCase()) {
+            if (!list.some(x => String(x._id) === String(p._id))) list.push(p);
+          } else if (rule.slug && p.slug?.toLowerCase() === rule.slug.toLowerCase()) {
+            if (!list.some(x => String(x._id) === String(p._id))) list.push(p);
+          }
+        }
+      }
+    }
+    
+    // 2. Fallback to normal lookups
+    if (list.length === 0) {
+      for (const p of allProducts) {
+        const slug = p.slug?.toLowerCase() || '';
+        const name = p.name?.toLowerCase() || '';
+        if (slug === s || slug === s.replace(/-/g, '') || name === s.replace(/-/g, ' ')) {
+          if (!list.some(x => String(x._id) === String(p._id))) list.push(p);
+        }
+      }
+    }
+    return list;
+  };
 
   // Process in batches
   for (let i = 0; i < files.length; i += BATCH_SIZE) {
@@ -121,24 +175,25 @@ async function main() {
       const stem = filename.replace(/\.[^/.]+$/, '').toLowerCase(); // e.g. "adobe-cc"
       const filePath = path.join(LOGOS_DIR, filename);
 
-      // Find matching product: try exact slug, then slug without dashes, then strip common prefixes/suffixes
-      let product = bySlug.get(stem) || bySlug.get(stem.replace(/-/g, '')) || null;
+      let matches = getMatchesForStem(stem);
       
-      if (!product) {
+      if (matches.length === 0) {
         const cleanedStem = stem.replace(/^marquee-/, '').replace(/-icon$/, '').replace(/-logo$/, '');
-        product = bySlug.get(cleanedStem) || bySlug.get(cleanedStem.replace(/-/g, '')) || null;
+        matches = getMatchesForStem(cleanedStem);
       }
 
-      if (!product) {
-        results.push({ file: filename, status: 'skipped', reason: `No ProductIcon with slug "${stem}"` });
+      if (matches.length === 0) {
+        results.push({ file: filename, status: 'skipped', reason: `No ProductIcon with slug/name matching "${stem}"` });
         stats.skipped++;
         return;
       }
 
-      const publicId = buildPublicId(String((product as { slug?: string }).slug || stem));
+      // Use the slug from the first matching product for the Cloudinary public_id path,
+      // fallback to the filename stem if not found.
+      const publicId = buildPublicId(String(matches[0].slug || stem));
 
       if (DRY_RUN) {
-        results.push({ file: filename, status: 'would upload', reason: `→ ${publicId}` });
+        results.push({ file: filename, status: 'would upload', reason: `→ ${publicId} (updates ${matches.length} products)` });
         stats.uploaded++;
         return;
       }
@@ -146,11 +201,14 @@ async function main() {
       try {
         const { secure_url: secureUrl, public_id: cloudinaryPubId } = await uploadToCloudinary(filePath, publicId);
 
-        await ProductIcon.findByIdAndUpdate((product as { _id: string; slug?: string })._id, {
-          $set: { iconUrl: secureUrl, cloudinaryId: cloudinaryPubId },
-        });
+        // Update all matching products
+        for (const product of matches) {
+          await ProductIcon.findByIdAndUpdate(product._id, {
+            $set: { iconUrl: secureUrl, cloudinaryId: cloudinaryPubId },
+          });
+        }
 
-        results.push({ file: filename, status: 'uploaded', url: secureUrl });
+        results.push({ file: filename, status: 'uploaded', url: `${secureUrl} (updated ${matches.length} products)` });
         stats.uploaded++;
       } catch (err) {
         results.push({ file: filename, status: 'error', reason: String(err) });

@@ -22,6 +22,33 @@ export async function GET() {
   }
 }
 
+// Helper function to recursively populate missing fields from a default source object
+function deepPopulateDefaults(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>
+) {
+  Object.keys(source).forEach((key) => {
+    const sourceVal = source[key];
+    if (sourceVal && typeof sourceVal === 'object' && !Array.isArray(sourceVal)) {
+      if (!target[key]) {
+        target[key] = JSON.parse(JSON.stringify(sourceVal));
+      } else {
+        const targetVal = target[key];
+        if (targetVal && typeof targetVal === 'object' && !Array.isArray(targetVal)) {
+          deepPopulateDefaults(
+            targetVal as Record<string, unknown>,
+            sourceVal as Record<string, unknown>
+          );
+        }
+      }
+    } else {
+      if (target[key] === undefined || target[key] === null) {
+        target[key] = sourceVal;
+      }
+    }
+  });
+}
+
 // ─── PUT /api/admin/website/marketing-config ──────────────────────────────────
 export async function PUT(req: Request) {
   try {
@@ -45,6 +72,9 @@ export async function PUT(req: Request) {
         return NextResponse.json({ error: 'Config not found' }, { status: 404 });
       }
 
+      // Ensure any newly added sections/fields from DEFAULT_MARKETING_CONFIG are populated
+      deepPopulateDefaults(config as unknown as Record<string, unknown>, DEFAULT_MARKETING_CONFIG as unknown as Record<string, unknown>);
+
       // @ts-expect-error Mongoose document index signature
       config[tab] = DEFAULT_MARKETING_CONFIG[tab];
       await config.save();
@@ -55,6 +85,9 @@ export async function PUT(req: Request) {
     let config = await MarketingConfig.findOne();
     if (!config) {
       config = new MarketingConfig(DEFAULT_MARKETING_CONFIG);
+    } else {
+      // Ensure any newly added sections/fields from DEFAULT_MARKETING_CONFIG are populated
+      deepPopulateDefaults(config as unknown as Record<string, unknown>, DEFAULT_MARKETING_CONFIG as unknown as Record<string, unknown>);
     }
 
     // Recursively assign body to config
