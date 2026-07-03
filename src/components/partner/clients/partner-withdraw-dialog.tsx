@@ -28,6 +28,10 @@ export function PartnerWithdrawDialog({ availableBalance }: PartnerWithdrawDialo
       toast.error("Please enter a valid amount.");
       return;
     }
+    if (amount < 500) {
+      toast.error("Minimum withdrawal amount is ₹500.");
+      return;
+    }
     if (amount > availableBalance) {
       toast.error("Insufficient balance.");
       return;
@@ -61,7 +65,7 @@ export function PartnerWithdrawDialog({ availableBalance }: PartnerWithdrawDialo
   return (
     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
       <DialogTrigger asChild>
-        <Button disabled={availableBalance <= 0} className="bg-brand text-white hover:bg-brand/90">
+        <Button disabled={availableBalance < 500} className="bg-brand text-white hover:bg-brand/90">
           Withdraw Funds
         </Button>
       </DialogTrigger>
@@ -69,7 +73,7 @@ export function PartnerWithdrawDialog({ availableBalance }: PartnerWithdrawDialo
         <DialogHeader>
           <DialogTitle>Withdraw Commission</DialogTitle>
           <DialogDescription>
-            Enter the amount you would like to withdraw. Your available balance is {formatCurrency(availableBalance)}.
+            Enter the amount you would like to withdraw (Minimum ₹500). Your available balance is {formatCurrency(availableBalance)}.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
@@ -80,7 +84,7 @@ export function PartnerWithdrawDialog({ availableBalance }: PartnerWithdrawDialo
               type="number" 
               value={claimAmount}
               onChange={(e) => setClaimAmount(e.target.value)}
-              placeholder={`Max ${formatCurrency(availableBalance)}`}
+              placeholder={`Min ₹500 / Max ${formatCurrency(availableBalance)}`}
               max={availableBalance}
             />
           </div>

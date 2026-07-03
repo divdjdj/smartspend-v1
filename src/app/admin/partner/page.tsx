@@ -218,7 +218,7 @@ export default function AdminPartnerPage() {
     <div className="flex flex-1 flex-col">
       <div className="@container/main flex flex-1 flex-col gap-2">
         <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center px-4 lg:px-6 gap-4">
+          <div className="flex flex-col-2 sm:flex-row justify-between items-start sm:items-center px-4 lg:px-6 gap-4">
             <div>
               <h2 className="text-xl font-display font-bold tracking-tight text-foreground">
                 Partner Console

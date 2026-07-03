@@ -39,7 +39,7 @@ export function WhyChooseUsSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden py-20 sm:py-24 bg-background">
+    <section className="relative overflow-hidden py-12 sm:py-24 bg-background">
       <div className="absolute right-1/4 top-10 h-80 w-80 rounded-full bg-primary/5 blur-3xl opacity-50" />
       <div className="absolute left-1/4 bottom-10 h-80 w-80 rounded-full bg-emerald-500/5 blur-3xl opacity-50" />
 
@@ -56,11 +56,11 @@ export function WhyChooseUsSection() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 sm:mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f) => (
             <div
               key={f.title}
-              className={`group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${f.color}`}
+              className={`group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-5 sm:p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${f.color}`}
             >
               {/* Subtle top indicator bar on hover */}
               <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${f.gradient} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />

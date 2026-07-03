@@ -99,7 +99,7 @@ export function ToolsOrbit({ orbitInner: propsInner, orbitOuter: propsOuter }: T
   const outerTools = propsOuter && propsOuter.length > 0 ? propsOuter : toResolved(ORBIT_OUTER);
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[340px] overflow-visible sm:max-w-[480px] lg:max-w-[500px] xl:max-w-[560px]">
+    <div className="relative mx-auto aspect-square w-full max-w-[280px] min-[375px]:max-w-[330px] overflow-visible sm:max-w-[480px] lg:max-w-[500px] xl:max-w-[560px]">
       {/* Visual ring tracks */}
       <div className="absolute inset-0 rounded-full border border-border/10" />
       <div className="absolute inset-[8%] rounded-full border border-border/10" />

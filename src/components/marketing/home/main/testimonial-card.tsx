@@ -37,7 +37,7 @@ export function TestimonialCard({ testimonial: t }: { testimonial: Testimonial }
         </div>
 
         {/* Quote text */}
-        <p className="mt-5 text-sm leading-relaxed text-foreground/95 italic font-medium">
+        <p className="mt-5 text-[13px] sm:text-sm leading-relaxed text-foreground/95 italic font-medium">
           &quot;{t.quote}&quot;
         </p>
 

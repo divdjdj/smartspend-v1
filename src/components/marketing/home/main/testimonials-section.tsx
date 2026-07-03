@@ -50,7 +50,7 @@ const TESTIMONIALS = [
 
 export function TestimonialsSection() {
   return (
-    <section id="testimonials" className="relative overflow-hidden py-24 sm:py-28 bg-background">
+    <section id="testimonials" className="relative overflow-hidden py-12 sm:py-28 bg-background">
       {/* Background decorations */}
       <div className="absolute right-10 bottom-10 h-72 w-72 rounded-full bg-emerald-500/5 blur-3xl opacity-40" />
       <div className="absolute left-10 top-10 h-72 w-72 rounded-full bg-primary/5 blur-3xl opacity-40" />
@@ -68,7 +68,7 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
+        <div className="mt-10 sm:mt-16 grid gap-8 md:grid-cols-3">
           {TESTIMONIALS.map((t) => (
             <TestimonialCard key={t.name} testimonial={t} />
           ))}

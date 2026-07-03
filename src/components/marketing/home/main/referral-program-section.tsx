@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export function ReferralProgramSection() {
   return (
-    <section id="referral" className="relative overflow-hidden bg-secondary/30 py-20">
+    <section id="referral" className="relative overflow-hidden bg-secondary/30 py-12 sm:py-20">
       <div className="absolute -left-24 top-20 h-64 w-64 rounded-full bg-brand-soft/10 blur-3xl" />
       <div className="absolute -right-24 bottom-10 h-64 w-64 rounded-full bg-brand-soft/10 blur-3xl" />
       
@@ -27,7 +27,7 @@ export function ReferralProgramSection() {
         {/* REWARDS SECTION */}
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {/* Cash Reward Card */}
-          <div className="group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-8 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
+          <div className="group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-5 sm:p-8 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
             <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand/5 blur-2xl" />
             {/* Subtle top indicator bar on hover */}
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-brand to-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -61,7 +61,7 @@ export function ReferralProgramSection() {
           </div>
 
           {/* Subscription Reward Card */}
-          <div className="group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-8 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
+          <div className="group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-5 sm:p-8 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
             <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand/5 blur-2xl" />
             {/* Subtle top indicator bar on hover */}
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-brand to-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -94,9 +94,9 @@ export function ReferralProgramSection() {
         </div>
 
         {/* INFO BOXES */}
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 sm:mt-12 grid gap-6 md:grid-cols-2">
           {/* Bonus for Your Referral Box */}
-          <div className="group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
+          <div className="group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-5 sm:p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-brand to-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <div className="flex items-start gap-4">
               <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-brand/20 bg-brand/10 text-brand transition-all duration-300 group-hover:scale-105">
@@ -114,7 +114,7 @@ export function ReferralProgramSection() {
           </div>
 
           {/* Real-Time Performance Tracking Box */}
-          <div className="group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
+          <div className="group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-5 sm:p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-brand to-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <div className="flex items-start gap-4">
               <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-brand/20 bg-brand/10 text-brand transition-all duration-300 group-hover:scale-105">
@@ -138,7 +138,7 @@ export function ReferralProgramSection() {
           <span>No limits. The more you refer, the more you earn.</span>
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-8 sm:mt-12 text-center">
           <h3 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Ready to <span className="text-brand">Start Earning?</span>
           </h3>
@@ -148,7 +148,7 @@ export function ReferralProgramSection() {
           <div className="mt-6 flex justify-center">
             <Link
               href="/referral"
-              className="inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4 text-base font-bold text-primary-foreground shadow-md transition hover:bg-primary/95"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-base font-bold text-primary-foreground shadow-md transition hover:bg-primary/95 text-center"
             >
               Register and Connect with Us
               <ArrowRight className="h-5 w-5" />

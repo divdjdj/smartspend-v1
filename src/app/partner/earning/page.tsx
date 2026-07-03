@@ -60,6 +60,13 @@ export default function PartnerEarningsPage() {
           <p className="text-muted-foreground text-sm mt-1">
             Track your commission, cash earned, and redemption history.
           </p>
+          <div className="inline-flex items-center gap-2 mt-2.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+            </span>
+            Minimum withdrawal amount: ₹500
+          </div>
         </div>
         <div>
           <Button 

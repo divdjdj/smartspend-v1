@@ -32,7 +32,7 @@ export function MarqueeSection({ marqueeItems }: MarqueeSectionProps = {}) {
   const tripled = [...items, ...items, ...items];
 
   return (
-    <section className="relative mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 overflow-hidden">
+    <section className="relative mx-auto max-w-7xl px-4 pb-10 sm:pb-16 sm:px-6 lg:px-8 overflow-hidden">
       {/* Marquee Track container */}
       <div className="relative overflow-hidden py-6 bg-gradient-to-b from-card/10 via-card/30 to-transparent rounded-3xl border border-border/10 p-4 sm:p-6">
         {/* Left Side Fade Shadow */}

@@ -50,7 +50,7 @@ export default async function HowPricesAreLowerPage() {
       <SiteHeader />
       <main className="flex-1">
         {/* SECTION 1: HOW OUR PRICES ARE LOWER */}
-        <section className="relative overflow-hidden mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <section className="relative overflow-hidden mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
           {/* Background Glows */}
           <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl opacity-40 pointer-events-none" />
           <div className="absolute -left-32 bottom-10 h-96 w-96 rounded-full bg-emerald-500/5 blur-3xl opacity-30 pointer-events-none" />
@@ -67,10 +67,10 @@ export default async function HowPricesAreLowerPage() {
             </p>
           </div>
  
-          <div className="overflow-hidden rounded-3xl border border-border/40 bg-card/25 backdrop-blur-md p-8 sm:p-12 shadow-xl shadow-primary/5 relative z-10">
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="overflow-hidden rounded-3xl border border-border/40 bg-card/25 backdrop-blur-md p-5 sm:p-12 shadow-xl shadow-primary/5 relative z-10">
+            <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center">
               {/* Left side description */}
-              <div className="lg:col-span-6 space-y-6">
+              <div className="lg:col-span-6 space-y-4 sm:space-y-6">
                 <h3 className="font-display text-xl font-bold text-foreground sm:text-2xl">
                   Passing the savings directly to you.
                 </h3>
@@ -83,14 +83,14 @@ export default async function HowPricesAreLowerPage() {
               </div>
  
               {/* Right side checkmarks */}
-              <div className="lg:col-span-6 space-y-5">
+              <div className="lg:col-span-6 space-y-4 sm:space-y-5">
                 {config.points.map((p, idx) => {
                   const Icon = POINT_ICONS[idx % POINT_ICONS.length];
                   const color = POINT_COLORS[idx % POINT_COLORS.length];
                   return (
                     <div
                       key={p.title}
-                      className="flex gap-4 p-5 rounded-2xl border border-border/30 bg-card/40 backdrop-blur-sm transition-all duration-300 hover:border-primary/10 hover:bg-card/70"
+                      className="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl border border-border/30 bg-card/40 backdrop-blur-sm transition-all duration-300 hover:border-primary/10 hover:bg-card/70"
                     >
                       <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${color}`}>
                         <Icon className="h-5 w-5" />
@@ -108,7 +108,7 @@ export default async function HowPricesAreLowerPage() {
         </section>
  
         {/* SECTION 2: HOW ACTIVATIONS WORK */}
-        <section className="border-t border-border bg-secondary/20 py-16">
+        <section className="border-t border-border bg-secondary/20 py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary backdrop-blur mb-5">
@@ -122,14 +122,14 @@ export default async function HowPricesAreLowerPage() {
               </p>
             </div>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="mt-8 sm:mt-12 grid gap-6 md:grid-cols-3">
               {config.steps.map((s, i) => {
                 const Icon = STEP_ICONS[i % STEP_ICONS.length];
                 const styles = STEP_STYLES[i % STEP_STYLES.length];
                 return (
                 <div 
                   key={s.title} 
-                  className={`group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${styles.color} flex flex-col justify-between`}
+                  className={`group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-5 sm:p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${styles.color} flex flex-col justify-between`}
                 >
                   {/* Subtle top indicator bar on hover */}
                   <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${styles.gradient} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
@@ -153,7 +153,7 @@ export default async function HowPricesAreLowerPage() {
             </div>
 
             {/* NEED HELP CTA CARD */}
-            <div className="mt-10 group relative overflow-hidden rounded-3xl border border-primary/20 bg-card p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
+            <div className="mt-8 sm:mt-10 group relative overflow-hidden rounded-3xl border border-primary/20 bg-card p-5 sm:p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20">
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-brand to-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               <div className="relative flex flex-col sm:flex-row items-start gap-4 w-full">
                 <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-brand/20 bg-brand/10 text-brand transition-all duration-300 group-hover:scale-105">
@@ -169,7 +169,7 @@ export default async function HowPricesAreLowerPage() {
                   href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent("Hi, I'm looking for a subscription from your website. Could you please help me?")}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/95 transition-all self-start sm:self-center"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/95 transition-all self-start sm:self-center text-center"
                 >
                   <MessageCircle className="h-4 w-4" /> Chat with our team
                 </a>

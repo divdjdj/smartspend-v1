@@ -501,7 +501,25 @@ function SidebarMenuButton({
   tooltip?: string | React.ComponentProps<typeof TooltipContent>
 } & VariantProps<typeof sidebarMenuButtonVariants>) {
   const Comp = asChild ? Slot.Root : "button"
-  const { isMobile, state } = useSidebar()
+  const { isMobile, state, setOpenMobile } = useSidebar()
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (isMobile) {
+      let target = event.target as HTMLElement | null
+      let isLinkClick = false
+      while (target && target !== event.currentTarget) {
+        if (target.tagName === "A") {
+          isLinkClick = true
+          break
+        }
+        target = target.parentElement
+      }
+      if (isLinkClick || event.currentTarget.tagName === "A" || event.currentTarget.getAttribute("href")) {
+        setOpenMobile(false)
+      }
+    }
+    props.onClick?.(event)
+  }
 
   const button = (
     <Comp
@@ -510,6 +528,7 @@ function SidebarMenuButton({
       data-size={size}
       data-active={isActive}
       className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
+      onClick={handleClick}
       {...props}
     />
   )

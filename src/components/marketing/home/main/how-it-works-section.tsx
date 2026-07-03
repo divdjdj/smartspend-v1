@@ -53,14 +53,14 @@ export function HowActivationWorksSection() {
   ];
 
   return (
-    <section id="how-activation-works" className="relative overflow-hidden py-24 sm:py-28 bg-background border-t border-border/30">
+    <section id="how-activation-works" className="relative overflow-hidden py-12 sm:py-28 bg-background border-t border-border/30">
       {/* Background Glows */}
       <div className="absolute -left-32 top-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl opacity-40 pointer-events-none" />
       <div className="absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-emerald-500/5 blur-3xl opacity-30 pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* SECTION HEADER */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary backdrop-blur">
             <Sparkles className="h-3.5 w-3.5" /> Activation Guide
           </span>
@@ -76,7 +76,7 @@ export function HowActivationWorksSection() {
           {steps.map((s) => (
             <div 
               key={s.step} 
-              className={`group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-card to-card/50 p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${s.color}`}
+              className={`group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-card to-card/50 p-5 sm:p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${s.color}`}
             >
               {/* Subtle top indicator bar on hover */}
               <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${s.gradient} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
@@ -96,7 +96,7 @@ export function HowActivationWorksSection() {
         </div>
 
         {/* NEED HELP CTA CARD */}
-        <div className="mt-8 flex flex-col items-start gap-4 rounded-3xl border border-primary/20 bg-card p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start gap-4 rounded-3xl border border-primary/20 bg-card p-5 sm:p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/20 sm:flex-row sm:items-center">
           <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-secondary text-primary">
             <LifeBuoy className="h-5 w-5" />
           </div>
@@ -111,7 +111,7 @@ export function HowActivationWorksSection() {
             href="https://wa.me/918770066995?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/95 transition-colors"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/95 transition-colors text-center"
           >
             <MessageCircle className="h-4 w-4" /> Chat with our team
           </a>

@@ -25,7 +25,7 @@ export function PricingTransparencySection() {
   ];
 
   return (
-    <section id="why-lower-prices" className="relative overflow-hidden py-24 sm:py-28 bg-background">
+    <section id="why-lower-prices" className="relative overflow-hidden py-12 sm:py-28 bg-background">
       {/* Background Glows */}
       <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl opacity-40" />
       <div className="absolute -left-32 bottom-10 h-96 w-96 rounded-full bg-emerald-500/5 blur-3xl opacity-30" />
@@ -44,29 +44,29 @@ export function PricingTransparencySection() {
         </div>
 
         {/* Outer Card with Grid */}
-        <div className="mt-16 overflow-hidden rounded-3xl border border-border/40 bg-card/25 backdrop-blur-md p-8 sm:p-12 shadow-xl shadow-primary/5">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="mt-10 sm:mt-16 overflow-hidden rounded-3xl border border-border/40 bg-card/25 backdrop-blur-md p-5 sm:p-12 shadow-xl shadow-primary/5">
+          <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left side description */}
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-6">
               <h3 className="font-display text-2xl font-bold text-foreground">
                 Passing the savings directly to you.
               </h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
                 Many leading subscription providers run promotional campaigns and special events where official gift vouchers are distributed. Additionally, subscription pricing often varies across different regions, countries, and markets.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
                 By having access to these opportunities and making use of these legitimate offers, we are able to secure subscriptions at discounted rates and pass those savings directly to our customers. This allows us to provide official subscriptions at significant savings.
               </p>
             </div>
 
             {/* Right side checkmarks */}
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               {points.map((p) => {
                 const Icon = p.icon;
                 return (
                   <div
                     key={p.title}
-                    className="flex gap-4 p-5 rounded-2xl border border-border/30 bg-card/40 backdrop-blur-sm transition-all duration-300 hover:border-primary/10 hover:bg-card/70"
+                    className="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl border border-border/30 bg-card/40 backdrop-blur-sm transition-all duration-300 hover:border-primary/10 hover:bg-card/70"
                   >
                     <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${p.color}`}>
                       <Icon className="h-5 w-5" />

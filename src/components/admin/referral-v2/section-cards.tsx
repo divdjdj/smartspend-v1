@@ -29,7 +29,7 @@ export function SectionCards({ kpis }: SectionCardsProps) {
   if (!kpis) return null
 
   return (
-    <div className="grid grid-cols-1 gap-4 px-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
+    <div className="grid grid-cols-2 gap-4 px-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
       <Card className="@container/card border-border/10">
         <CardHeader>
           <CardDescription className="text-xs uppercase tracking-wider font-bold">Active Promo Codes</CardDescription>
@@ -72,8 +72,8 @@ export function SectionCards({ kpis }: SectionCardsProps) {
 
       <Card className="@container/card border-border/10">
         <CardHeader>
-          <CardDescription className="text-xs uppercase tracking-wider font-bold">Conversions (Sales)</CardDescription>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl mt-1">
+          <CardDescription className="text-xs uppercase tracking-wider font-bold">Conversions</CardDescription>
+          <CardTitle className="text-3xl font-semibold tabular-nums @[250px]/card:text-3xl mt-1">
             {kpis.purchases}{" "}
             <span className="text-xs font-normal text-muted-foreground">
               / {kpis.signups} signups

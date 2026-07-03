@@ -205,7 +205,7 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
         </p>
       </div>
  
-      <div className="mt-12 space-y-14">
+      <div className="mt-8 sm:mt-12 space-y-10 sm:space-y-14">
         {displayCategories.map((cat) => (
           <div key={cat.title}>
             <div className="mb-6 flex items-center gap-4">
@@ -220,8 +220,6 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
                   key={tool.name}
                   className="group flex flex-col items-center gap-3 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md relative"
                 >
-
- 
                   <div className={`flex h-20 w-20 items-center justify-center rounded-lg p-3 sm:h-24 sm:w-24 ${tool.slug === "github" ? "" : "bg-secondary/40"}`}>
                     <TopDemandToolLogo tool={tool} className="h-full w-full" />
                   </div>
@@ -232,10 +230,11 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
                     href={`https://wa.me/918770066995?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-2.5 py-1.5 text-[10px] font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent"
+                    className="mt-auto inline-flex w-full items-center justify-center gap-1 rounded-full border border-primary/20 bg-secondary px-2.5 py-1.5 text-[10px] font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent text-center"
                   >
-                    Get subscription details
-                    <ArrowRight className="h-3 w-3" />
+                    <span className="hidden sm:inline">Get subscription details</span>
+                    <span className="inline sm:hidden">Get details</span>
+                    <ArrowRight className="h-3 w-3 shrink-0" />
                   </a>
                 </div>
               ))}
@@ -244,7 +243,7 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
         ))}
       </div>
  
-      <div className="mt-12 flex justify-center">
+      <div className="mt-8 sm:mt-12 flex justify-center">
         <Link
           href="/tools"
           className="inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4 text-base font-bold text-primary-foreground shadow-md transition hover:bg-primary/95"
@@ -255,7 +254,7 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
         </Link>
       </div>
  
-      <div className="mt-12 text-center">
+      <div className="mt-8 sm:mt-12 text-center">
         <div className="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-4 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 sm:px-6 sm:py-4 shadow-sm max-w-full">
           <BadgePercent className="h-8 w-8 text-primary shrink-0 sm:h-10 sm:w-10" />
           <span className="font-display text-lg font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">

@@ -23,6 +23,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Please specify a valid positive amount to claim.' }, { status: 400 });
     }
 
+    if (claimAmount < 500) {
+      return NextResponse.json({ error: 'The minimum withdrawal amount is ₹500.' }, { status: 400 });
+    }
+
     await connectDB();
 
     const ledger = await getOrCreateRewardLedger(session.user.id);

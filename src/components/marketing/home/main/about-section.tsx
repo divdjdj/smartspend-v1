@@ -39,7 +39,7 @@ const STATS = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 border-t border-border/30">
+    <section id="about" className="mx-auto max-w-7xl px-4 py-12 sm:py-20 sm:px-6 lg:px-8 border-t border-border/30">
       <div className="text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary backdrop-blur">
           Our Story
@@ -49,7 +49,7 @@ export function AboutSection() {
         </h2>
       </div>
 
-      <div className="mt-12 grid gap-8 lg:grid-cols-12">
+      <div className="mt-8 sm:mt-12 grid gap-8 lg:grid-cols-12">
         <div className="space-y-5 text-sm sm:text-base leading-relaxed text-muted-foreground/95 lg:col-span-7">
           <p>
             At <strong>SpendSmart Subscriptions</strong>, our journey started with a simple problem.
@@ -92,7 +92,7 @@ export function AboutSection() {
           {STATS.map((s) => (
             <div 
               key={s.label} 
-              className={`group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-5 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${s.color}`}
+              className={`group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-4 sm:p-5 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${s.color}`}
             >
               {/* Subtle top indicator bar on hover */}
               <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${s.gradient} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
@@ -101,7 +101,7 @@ export function AboutSection() {
                 <s.icon className="h-5 w-5" />
               </div>
               
-              <div className={`mt-5 font-display text-2xl sm:text-3xl font-extrabold bg-gradient-to-r ${s.gradient} bg-clip-text text-transparent tracking-tight`}>
+              <div className={`mt-5 font-display text-xl sm:text-3xl font-extrabold bg-gradient-to-r ${s.gradient} bg-clip-text text-transparent tracking-tight`}>
                 {s.value}
               </div>
               

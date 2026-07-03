@@ -41,7 +41,7 @@ export function ContactSection({ contactConfig }: { contactConfig?: IMarketingCo
   ];
  
   return (
-    <section id="contact" className="relative overflow-hidden py-24 sm:py-28 bg-background">
+    <section id="contact" className="relative overflow-hidden py-12 sm:py-28 bg-background">
       {/* Background decorations */}
       <div className="absolute right-10 top-1/4 h-80 w-80 rounded-full bg-primary/5 blur-3xl opacity-40 pointer-events-none" />
       <div className="absolute left-10 bottom-1/4 h-80 w-80 rounded-full bg-emerald-500/5 blur-3xl opacity-30 pointer-events-none" />
@@ -60,7 +60,7 @@ export function ContactSection({ contactConfig }: { contactConfig?: IMarketingCo
         </div>
  
         {/* Contact Cards Grid */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 sm:mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {contactMethods.map((c) => {
             const inner = (
               <div className="flex flex-col items-start w-full">
@@ -75,7 +75,7 @@ export function ContactSection({ contactConfig }: { contactConfig?: IMarketingCo
                 </div>
               </div>
             );
-            const className = `group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${c.color} block w-full text-left`;
+            const className = `group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card to-card/50 p-5 sm:p-6 shadow-elegant transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${c.color} block w-full text-left`;
             return c.href ? (
               <a key={c.label} href={c.href} className={className}>
                 <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${c.gradient} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
@@ -91,7 +91,7 @@ export function ContactSection({ contactConfig }: { contactConfig?: IMarketingCo
         </div>
  
         {/* CTA Buttons */}
-        <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <div className="mt-8 sm:mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button
             asChild
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-8 h-12 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 transition-all duration-300 cursor-pointer"

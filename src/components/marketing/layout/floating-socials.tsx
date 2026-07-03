@@ -76,59 +76,73 @@ export function FloatingSocials({ contactConfig }: { contactConfig?: IMarketingC
   ];
 
   return (
-    <div className="fixed right-3 md:right-5 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-3">
-      <AnimatePresence>
-        {socials.map((social, index) => {
-          if ('isDialog' in social && social.isDialog) {
-            return (
-              <Dialog key={social.name}>
-                <DialogTrigger asChild>
-                  <motion.button
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 20 }}
-                    transition={{ delay: 0.1 * index, duration: 0.3 }}
-                    whileHover={{ scale: 1.12, x: -3 }}
-                    className={`p-3 rounded-2xl bg-card/65 backdrop-blur-xl border border-border/10 shadow-soft transition-all duration-200 flex items-center justify-center ${social.color}`}
-                    title={social.name}
-                  >
-                    {social.icon}
-                  </motion.button>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
-                  <DialogHeader>
-                    <DialogTitle className="text-xl font-bold flex items-center gap-2">
-                      <ClipboardList className="w-5 h-5 text-purple-400" />
-                      Enquiry Form
-                    </DialogTitle>
-                  </DialogHeader>
-                  <div className="py-2">
-                    <InquiryForm />
-                  </div>
-                </DialogContent>
-              </Dialog>
-            );
-          }
+    <>
+      {/* Desktop Vertical Socials Bar */}
+      <div className="hidden md:flex fixed right-3 md:right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-3">
+        <AnimatePresence>
+          {socials.map((social, index) => {
+            if ('isDialog' in social && social.isDialog) {
+              return (
+                <Dialog key={social.name}>
+                  <DialogTrigger asChild>
+                    <motion.button
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 20 }}
+                      transition={{ delay: 0.1 * index, duration: 0.3 }}
+                      whileHover={{ scale: 1.12, x: -3 }}
+                      className={`p-3 rounded-2xl bg-card/65 backdrop-blur-xl border border-border/10 shadow-soft transition-all duration-200 flex items-center justify-center ${social.color}`}
+                      title={social.name}
+                    >
+                      {social.icon}
+                    </motion.button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
+                    <DialogHeader>
+                      <DialogTitle className="text-xl font-bold flex items-center gap-2">
+                        <ClipboardList className="w-5 h-5 text-purple-400" />
+                        Enquiry Form
+                      </DialogTitle>
+                    </DialogHeader>
+                    <div className="py-2">
+                      <InquiryForm />
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              );
+            }
 
-          return (
-            <motion.a
-              key={social.name}
-              href={social.url}
-              target={social.url.startsWith('tel:') ? undefined : "_blank"}
-              rel={social.url.startsWith('tel:') ? undefined : "noopener noreferrer"}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={{ delay: 0.1 * index, duration: 0.3 }}
-              whileHover={{ scale: 1.12, x: -3 }}
-              className={`p-3 rounded-2xl bg-card/65 backdrop-blur-xl border border-border/10 shadow-soft transition-all duration-200 flex items-center justify-center ${social.color}`}
-              title={social.name}
-            >
-              {social.icon}
-            </motion.a>
-          );
-        })}
-      </AnimatePresence>
-    </div>
+            return (
+              <motion.a
+                key={social.name}
+                href={social.url}
+                target={social.url.startsWith('tel:') ? undefined : "_blank"}
+                rel={social.url.startsWith('tel:') ? undefined : "noopener noreferrer"}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 20 }}
+                transition={{ delay: 0.1 * index, duration: 0.3 }}
+                whileHover={{ scale: 1.12, x: -3 }}
+                className={`p-3 rounded-2xl bg-card/65 backdrop-blur-xl border border-border/10 shadow-soft transition-all duration-200 flex items-center justify-center ${social.color}`}
+                title={social.name}
+              >
+                {social.icon}
+              </motion.a>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+
+      {/* Mobile Floating WhatsApp Button */}
+      <a
+        href={socials[0].url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="md:hidden fixed bottom-6 right-6 z-40 bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all duration-200 border border-emerald-500/20"
+        title="Chat on WhatsApp"
+      >
+        <WhatsAppIcon className="w-6 h-6 fill-current" />
+      </a>
+    </>
   );
 }

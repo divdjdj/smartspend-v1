@@ -157,7 +157,7 @@ export function WishlistSection() {
   return (
     <section
       id="wishlist"
-      className="relative overflow-hidden border-y border-border/30 bg-secondary/20 py-20 sm:py-24"
+      className="relative overflow-hidden border-y border-border/30 bg-secondary/20 py-12 sm:py-24"
     >
       {/* Background decorations */}
       <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-primary/5 blur-3xl opacity-30 pointer-events-none" />
@@ -194,7 +194,7 @@ export function WishlistSection() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="rounded-3xl border border-border/40 bg-card/45 backdrop-blur-md p-6 sm:p-8 shadow-xl shadow-primary/5 transition-all duration-300 h-full flex flex-col justify-between"
+                className="rounded-3xl border border-border/40 bg-card/45 backdrop-blur-md p-5 sm:p-8 shadow-xl shadow-primary/5 transition-all duration-300 h-full flex flex-col justify-between"
               >
                 <div className="space-y-6">
                   <div className="space-y-4 mb-6">
@@ -402,7 +402,7 @@ export function WishlistSection() {
 
           {/* RIGHT COLUMN: WHATSAPP COMMUNITY CARD */}
           <div className="lg:col-span-5 flex flex-col justify-start">
-            <div className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-card/30 to-emerald-950/10 backdrop-blur-xl p-8 flex flex-col justify-between h-full shadow-xl shadow-emerald-500/5 min-h-[380px] lg:min-h-0">
+            <div className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-card/30 to-emerald-950/10 backdrop-blur-xl p-5 sm:p-8 flex flex-col justify-between h-full shadow-xl shadow-emerald-500/5 min-h-[380px] lg:min-h-0">
               {/* Subtle background grid pattern */}
               <div className="absolute inset-0 bg-[radial-gradient(#25d3660d_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_100%,transparent_100%)] opacity-70 pointer-events-none" />
 

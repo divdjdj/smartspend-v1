@@ -5,6 +5,7 @@ import connectDB from "@/lib/mongodb";
 import User from "@/features/shared/model/user";
 import ReferralSetting from "@/features/shared/model/referral-setting";
 import ReferralReward from "@/features/shared/model/referral-reward";
+import ReferralConversion from "@/features/shared/model/referral-conversion";
 import Client from "@/features/shared/model/client";
 import Invoice, { IInvoice } from "@/features/shared/model/invoice";
 
@@ -95,14 +96,63 @@ export async function POST(req: NextRequest) {
           });
         }
 
+        // Increment total_earned and cash_earned in both modes so partner statistics populate correctly
+        rewardRecord.total_earned += commission_amount;
+        rewardRecord.cash_earned += commission_amount;
+
         if (settings.auto_credit_cash) {
-          rewardRecord.total_earned += commission_amount;
-          rewardRecord.cash_earned += commission_amount;
           await User.findByIdAndUpdate(referrerId, { $inc: { accountBalance: commission_amount } });
-        } else {
-          rewardRecord.pending_cash += commission_amount;
         }
         await rewardRecord.save();
+
+        // Update or create ReferralConversion record with stage 'purchased'
+        try {
+          let conversion = null;
+          if (client.email) {
+            conversion = await ReferralConversion.findOne({
+              referrer_id: referrerId,
+              prospect_email: client.email.toLowerCase().trim()
+            });
+          }
+          if (conversion) {
+            conversion.conversion_stage = 'purchased';
+            if (!conversion.timeline) conversion.timeline = {};
+            conversion.timeline.purchased_at = new Date();
+            conversion.purchase_details = {
+              gross_amount: amount,
+              referral_bonus_applied: 0,
+              net_amount: amount,
+              referrer_reward: commission_amount
+            };
+            conversion.referrer_reward = {
+              type: 'cash',
+              amount: commission_amount,
+              status: 'credited'
+            };
+            await conversion.save();
+          } else {
+            await ReferralConversion.create({
+              referral_code: client.referralCode || 'UNKNOWN',
+              referrer_id: referrerId,
+              prospect_email: client.email || undefined,
+              conversion_stage: 'purchased',
+              timeline: { clicked_at: new Date(), purchased_at: new Date() },
+              purchase_details: {
+                gross_amount: amount,
+                referral_bonus_applied: 0,
+                net_amount: amount,
+                referrer_reward: commission_amount
+              },
+              referrer_reward: {
+                type: 'cash',
+                amount: commission_amount,
+                status: 'credited'
+              }
+            });
+          }
+        } catch (convErr) {
+          console.error("Error updating referral conversion:", convErr);
+        }
       }
     }
 
