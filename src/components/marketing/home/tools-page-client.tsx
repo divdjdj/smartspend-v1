@@ -178,297 +178,37 @@ export function ToolsPageClient({ products, config, contact, footer }: ToolsPage
  
 function AllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: ProductDoc; className?: string }) {
   const [failed, setFailed] = useState(false);
-  const nameLower = tool.name.toLowerCase();
 
-  let src: string | StaticImageData | undefined = undefined;
-  let scaleClass = "scale-[1.0]";
-
-  // 1. Resolve source specifically for all subscriptions section to use official/HD logos
-  if (nameLower.includes("coursera")) {
-    src = LOGOS["coursera-icon"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("nordvpn") || nameLower.includes("nord vpn")) {
-    src = LOGOS["nordvpn"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("coderabbit") || nameLower.includes("code rabbit")) {
-    src = LOGOS["marquee-coderabbit-pro"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("claude credits")) {
-    src = LOGOS["claude-pro"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("cursor")) {
-    src = LOGOS["cursor"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("invideo")) {
-    src = LOGOS["invideo"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("firecrawl")) {
-    src = LOGOS["firecrawl"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("speechify")) {
-    src = LOGOS["marquee-speechify"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("granola")) {
-    src = LOGOS["granola"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("perplexity")) {
-    src = LOGOS["perplexity"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("manus")) {
-    src = LOGOS["manus-pro"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("gemini")) {
-    src = LOGOS["gemini-icon"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("copilot") || nameLower.includes("github")) {
-    src = LOGOS["github-copilot"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("railway")) {
-    src = LOGOS["railway-icon"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("warpbuild")) {
-    src = LOGOS["warpbuild-icon"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("factory")) {
-    src = LOGOS["factory-icon"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("edx")) {
-    src = LOGOS["edx"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("spotify")) {
-    src = LOGOS["spotify"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("youtube")) {
-    src = LOGOS["youtube"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("prime video") || nameLower.includes("amazon")) {
-    src = LOGOS["primevideo-icon"];
-    scaleClass = "scale-[1.2]";
-  } else if (nameLower.includes("hotstar") || nameLower.includes("jio")) {
-    src = LOGOS["hotstar-icon"];
-    scaleClass = "scale-[1.15]";
-  } else if (nameLower.includes("sonyliv") || nameLower.includes("sony")) {
-    src = LOGOS["sonyliv-icon"];
-    scaleClass = "scale-[1.0]";
-  } else if (nameLower.includes("zee5") || nameLower.includes("zee 5")) {
-    src = LOGOS["zee5-icon"];
-    scaleClass = "scale-[1.0]";
-  } else if (nameLower.includes("mongodb")) {
-    src = LOGOS["mongodb"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("openai")) {
-    src = LOGOS["openai"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("scalingo")) {
-    src = LOGOS["scalingo-icon"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("render")) {
-    src = LOGOS["render-icon"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("vapi")) {
-    src = LOGOS["vapi"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("autodesk")) {
-    src = LOGOS["autodesk-icon"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("canva business") || nameLower.includes("leonardo")) {
-    src = LOGOS["marquee-canva-business"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("higgsfield")) {
-    src = LOGOS["marquee-higgsfield"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("capcut")) {
-    src = LOGOS["marquee-capcut-pro"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("freepik")) {
-    src = LOGOS["freepik-icon"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("pngtree") || nameLower.includes("png tree")) {
-    src = LOGOS["marquee-pngtree"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("framer")) {
-    src = LOGOS["framer"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("linear")) {
-    src = LOGOS["linear"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("mobbin")) {
-    src = LOGOS["marquee-mobbin-team"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("intercom")) {
-    src = LOGOS["marquee-intercom"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("loom")) {
-    src = LOGOS["marquee-loom"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("make.com") || nameLower.includes("make")) {
-    src = LOGOS["marquee-make-com"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("magicpattern")) {
-    src = LOGOS["marquee-magicpattern"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("posthog")) {
-    src = LOGOS["marquee-posthog"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("customer.io") || nameLower.includes("customerio")) {
-    src = LOGOS["marquee-customer-io"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("hootsuite")) {
-    src = LOGOS["marquee-hootsuite"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("chatprd")) {
-    src = LOGOS["marquee-chatprd"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("miro")) {
-    src = LOGOS["marquee-miro-starter"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("feature.fm") || nameLower.includes("featurefm")) {
-    src = LOGOS["marquee-feature-fm"];
-    scaleClass = "scale-[2.2]";
-  } else if (nameLower.includes("airtable")) {
-    src = LOGOS["airtable"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("asana")) {
-    src = LOGOS["asana"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("raycast")) {
-    src = LOGOS["raycast"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("lead.cm") || nameLower.includes("leadcm")) {
-    src = LOGOS["marquee-lead-cm"];
-    scaleClass = "scale-[0.9]";
-  } else if (nameLower.includes("gumloop")) {
-    src = LOGOS["marquee-gumloop"];
-    scaleClass = "scale-[1.8]";
-  } else if (nameLower.includes("textshift")) {
-    src = LOGOS["marquee-textshift"];
-    scaleClass = "scale-[0.85]";
-  } else if (nameLower.includes("lightfield")) {
-    src = LOGOS["marquee-lightfield-crm"];
-    scaleClass = "scale-[1.4]";
-  } else if (nameLower.includes("indy")) {
-    src = LOGOS["marquee-indy"];
-    scaleClass = "scale-[1.6]";
-  } else {
-    // Local overrides for all other tools to prevent loading failures on strict network
-    const LOCAL_OVERRIDES: Record<string, string | StaticImageData> = {
-      "LinkedIn Premium": LOGOS["linkedin-premium"],
-      "Microsoft Office": LOGOS["ms-office"],
-      "Rezi - Resume builder": LOGOS["marquee-rezi"],
-      "ChatGPT Plus": LOGOS["chatgpt-plus"],
-      "Claude AI": LOGOS["claude-pro"],
-      "Google Gemini": LOGOS["gemini-icon"],
-      "Perplexity Pro": LOGOS["perplexity"],
-      "Grok": LOGOS["grok"],
-      "ElevenLabs": LOGOS["eleven-labs"],
-      "Notion Business + AI": LOGOS["notion-business"],
-      "Notion Business": LOGOS["notion-business"],
-      "Manus pro": LOGOS["marquee-manus-pro"],
-      "Manus Pro": LOGOS["marquee-manus-pro"],
-      "Fireflies Pro": LOGOS["marquee-fireflies-pro"],
-      "Wispr Flow": LOGOS["whisper-flow"],
-      "Cursor Pro": LOGOS["cursor-pro"],
-      "GitHub Copilot": LOGOS["github"],
-      "Lovable Pro & Lite": LOGOS["lovable-pro"],
-      "Lovable Pro": LOGOS["lovable-pro"],
-      "Replit": LOGOS["replit-icon"],
-      "Bolt": LOGOS["bolt"],
-      "Supabase Pro": LOGOS["supabase-pro"],
-      "N8N": LOGOS["n8n"],
-      "n8n": LOGOS["n8n"],
-      "Adobe Creative Cloud": LOGOS["adobe-cc"],
-      "Canva Pro/Business": LOGOS["canva-pro"],
-      "Canva Pro": LOGOS["canva-pro"],
-      "Envato Elements": LOGOS["elements"],
-      "Descript": LOGOS["descript"],
-      "Gamma Pro": LOGOS["gamma-pro"],
-      "Gamma": LOGOS["gamma-pro"],
-      "AWS Credits": LOGOS["aws-credits"],
-      "Lovable Credits": LOGOS["lovable-pro"],
-      "Apify Credits": LOGOS["apify-credits"],
-      "V0 Credits": LOGOS["marquee-v0-credits"],
-      "Cursor Credits": LOGOS["cursor-pro"],
-      "Customer.io": LOGOS["marquee-customer-io"],
-      "Mobbin Team": LOGOS["marquee-mobbin-team"],
-      "Guidless Pro": LOGOS["marquee-guidless-pro"],
-      "Lead.CM": LOGOS["marquee-lead-cm"],
-      "TextShift": LOGOS["marquee-textshift"],
-      "Amazon Prime Video": LOGOS["marquee-prime-video"],
-      "JioHotstar": LOGOS["marquee-hotstar"],
-      "SonyLIV": LOGOS["marquee-sony-liv"],
-      "ZEE 5": LOGOS["marquee-zee5"],
-      "OpenAI Credits": LOGOS["marquee-openai-credits"],
-      "MongoDB Credits": LOGOS["marquee-mongodb-credits"],
-      "Vapi Credits": LOGOS["marquee-vapi-credits"],
-      "Airtable Credits": LOGOS["marquee-airtable-credits"],
-      "Render Credits": LOGOS["marquee-render-credits"],
-      "Scalingo Credits": LOGOS["marquee-scalingo-credits"],
-    };
-
-    const override = LOCAL_OVERRIDES[tool.name];
-    if (override) {
-      src = override;
-    } else if (tool.iconUrl) {
-      src = tool.iconUrl;
-    } else if (tool.slug) {
-      src = `https://cdn.simpleicons.org/${tool.slug}/${tool.color ?? "0A66C2"}`;
-    } else if (tool.domain) {
-      src = `https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`;
-    }
-  }
-
-  // Define scaling rules for better visual consistency
-  if (scaleClass === "scale-[1.0]") {
-    if (nameLower.includes("manus")) {
-      scaleClass = "scale-[2.0]";
-    } else if (nameLower.includes("fireflies")) {
-      scaleClass = "scale-[2.2]";
-    } else if (nameLower.includes("rezi")) {
-      scaleClass = "scale-[2.2]";
-    } else if (
-      nameLower.includes("perplexity") ||
-      nameLower.includes("copilot") ||
-      nameLower.includes("github") ||
-      nameLower.includes("claude") ||
-      nameLower.includes("anthropic")
-    ) {
-      scaleClass = "scale-[0.85]";
-    }
-  }
-
-  // Resolve StaticImageData path if it's an object
-  const resolvedSrc = src && typeof src === "object" && "src" in src ? src.src : src;
-
-  if (!resolvedSrc || failed) {
+  if (tool.iconUrl && !failed) {
     return (
-      <div
-        className={`grid place-items-center rounded-md font-display text-[10px] font-extrabold uppercase tracking-tight text-white ${className}`}
-        style={{ backgroundColor: `#${tool.color ?? "0A66C2"}` }}
-        title={tool.name}
-      >
-        {tool.name
-          .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
-          .trim()
-          .split(/\s+/)
-          .map((w) => w[0])
-          .join("")
-          .slice(0, 2)}
+      <div className={`grid place-items-center p-0.5 overflow-hidden ${className}`}>
+        <Image
+          unoptimized
+          width={96}
+          height={96}
+          src={tool.iconUrl}
+          alt={tool.name}
+          loading="lazy"
+          className="block h-full w-full object-contain object-center"
+          onError={() => setFailed(true)}
+        />
       </div>
     );
   }
 
   return (
-    <div className={`grid place-items-center p-0.5 overflow-hidden ${className}`}>
-      <Image
-        unoptimized
-        width={96}
-        height={96}
-        src={resolvedSrc}
-        alt={tool.name}
-        loading="lazy"
-        className={`block h-full w-full object-contain object-center transition-transform ${scaleClass}`}
-        onError={() => setFailed(true)}
-      />
+    <div
+      className={`grid place-items-center rounded-md font-display text-[10px] font-extrabold uppercase tracking-tight text-white ${className}`}
+      style={{ backgroundColor: `#${tool.color ?? "0A66C2"}` }}
+      title={tool.name}
+    >
+      {tool.name
+        .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
+        .trim()
+        .split(/\s+/)
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)}
     </div>
   );
 }
