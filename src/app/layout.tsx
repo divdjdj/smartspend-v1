@@ -18,12 +18,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "SpendSmart Subscriptions",
-  description: "Premium AI & Professional subscriptions at up to 50% off.",
-  keywords: ["SpendSmart", "Subscriptions", "LinkedIn Premium", "ChatGPT Plus", "Adobe Creative Cloud", "Vouchers"],
+  description: "Stop Overpaying for Subscriptions",
+  keywords: ["SpendSmart", "Subscriptions", "LinkedIn Premium", "ChatGPT Plus", "Adobe Creative Cloud"],
   authors: [{ name: "SpendSmart Subscriptions" }],
   openGraph: {
-    title: "SpendSmart Subscriptions — Save 50% on Premium Tools",
-    description: "Premium AI & Professional subscriptions at up to 50% off.",
+    title: "SpendSmart Subscriptions",
+    description: "Stop Overpaying for Subscriptions",
     type: "website",
   },
   twitter: {
