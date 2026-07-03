@@ -5,8 +5,9 @@ import { Phone, Mail, Clock, MessageCircle, Loader2, Check } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import type { IMarketingConfig } from "@/features/shared/model/marketing-config";
  
-export function ContactSection() {
+export function ContactSection({ contactConfig }: { contactConfig?: IMarketingConfig['contact'] }) {
   const [isBookCallOpen, setIsBookCallOpen] = useState(false);
   const [bookCallSubmitted, setBookCallSubmitted] = useState(false);
  
@@ -14,8 +15,8 @@ export function ContactSection() {
     {
       icon: Phone,
       label: "Call Us",
-      value: "+91 8770066995",
-      href: "tel:918770066995",
+      value: contactConfig?.phoneNumber ? `+${contactConfig.phoneNumber}` : "+91 8770066995",
+      href: `tel:${contactConfig?.phoneNumber || "918770066995"}`,
       color: "hover:border-blue-500/30 hover:shadow-blue-500/5",
       iconColor: "text-blue-500 bg-blue-500/10 border-blue-500/20",
       gradient: "from-blue-500 to-indigo-500",
@@ -23,8 +24,8 @@ export function ContactSection() {
     {
       icon: Mail,
       label: "Email",
-      value: "support@spendsmartsubscriptions.in",
-      href: "mailto:support@spendsmartsubscriptions.in",
+      value: contactConfig?.supportEmail || "support@spendsmartsubscriptions.in",
+      href: `mailto:${contactConfig?.supportEmail || "support@spendsmartsubscriptions.in"}`,
       color: "hover:border-emerald-500/30 hover:shadow-emerald-500/5",
       iconColor: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
       gradient: "from-emerald-500 to-teal-500",
@@ -32,7 +33,7 @@ export function ContactSection() {
     {
       icon: Clock,
       label: "Working Hours",
-      value: "Mon–Sat, 10 AM – 8 PM IST",
+      value: contactConfig?.officeHours || "Mon–Sat, 10 AM – 8 PM IST",
       color: "hover:border-amber-500/30 hover:shadow-amber-500/5",
       iconColor: "text-amber-500 bg-amber-500/10 border-amber-500/20",
       gradient: "from-amber-500 to-orange-500",
@@ -96,7 +97,7 @@ export function ContactSection() {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-8 h-12 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 transition-all duration-300 cursor-pointer"
           >
             <a
-              href="https://wa.me/918770066995?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F"
+              href={`https://wa.me/${contactConfig?.whatsappNumber || "918770066995"}?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F`}
               target="_blank"
               rel="noreferrer"
             >
@@ -141,7 +142,7 @@ export function ContactSection() {
               </p>
             </div>
           ) : (
-            <BookCallForm onSuccess={() => setBookCallSubmitted(true)} />
+            <BookCallForm onSuccess={() => setBookCallSubmitted(true)} whatsappNumber={contactConfig?.whatsappNumber || "918770066995"} />
           )}
         </DialogContent>
       </Dialog>
@@ -162,7 +163,7 @@ const TIME_SLOTS = [
   "07:00 PM - 08:00 PM",
 ];
 
-function BookCallForm({ onSuccess }: { onSuccess: () => void }) {
+function BookCallForm({ onSuccess, whatsappNumber }: { onSuccess: () => void, whatsappNumber: string }) {
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
@@ -226,7 +227,7 @@ function BookCallForm({ onSuccess }: { onSuccess: () => void }) {
         `*Preferred Time:* ${time}\n` +
         (notes ? `*Notes:* ${notes}\n` : "");
  
-      window.open(`https://wa.me/918770066995?text=${encodeURIComponent(whatsappMsg)}`, "_blank");
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMsg)}`, "_blank");
     } catch (err) {
       console.error(err);
       toast.error(err instanceof Error ? err.message : "Something went wrong.");

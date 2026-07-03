@@ -33,7 +33,7 @@ export function IconUploadCell({ productId, currentUrl, name, onUploaded, onDele
       const form = new FormData();
       form.append('icon', file);
 
-      const res  = await fetch(`/api/admin/homepage/products/${productId}/icon`, { method: 'POST', body: form });
+      const res  = await fetch(`/api/admin/homepage/products/${productId}`, { method: 'POST', body: form });
       const data = await res.json();
 
       if (!res.ok) throw new Error(data.error || 'Upload failed');
@@ -53,7 +53,11 @@ export function IconUploadCell({ productId, currentUrl, name, onUploaded, onDele
   async function handleDelete() {
     setUploading(true);
     try {
-      const res  = await fetch(`/api/admin/homepage/products/${productId}/icon`, { method: 'DELETE' });
+      const res  = await fetch(`/api/admin/homepage/products/${productId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ deleteIcon: true }),
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Delete failed');
 

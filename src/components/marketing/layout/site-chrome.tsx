@@ -14,6 +14,7 @@ import {
 import Image from "next/image";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { FloatingSocials } from "@/components/marketing/layout/floating-socials";
+import type { IMarketingConfig } from '@/features/shared/model/marketing-config';
 import {
   Dialog,
   DialogContent,
@@ -152,13 +153,24 @@ export function SiteHeader() {
 
 export function SiteFooter({
   hideFloatingSocials = false,
+  footerConfig,
+  contactConfig,
 }: {
   hideWhatsAppBanner?: boolean;
   hideFloatingSocials?: boolean;
+  footerConfig?: IMarketingConfig['footer'];
+  contactConfig?: IMarketingConfig['contact'];
 }) {
+  const brandDesc = footerConfig?.brandDesc || "Helping professionals, creators, and businesses access 80+ professional and AI subscriptions at 50%+ lower prices through a seamless gift voucher activation process across India.";
+  const copyright = footerConfig?.copyright || `© ${new Date().getFullYear()} SpendSmart Subscriptions. All rights reserved.`;
+  const whatsapp = contactConfig?.whatsappNumber || "918770066995";
+  const email = contactConfig?.supportEmail || "support@spendsmartsubscriptions.in";
+  const phone = contactConfig?.phoneNumber || "918770066995";
+  const officeHours = contactConfig?.officeHours || "Mon–Sat, 10 AM – 8 PM IST";
+
   return (
     <>
-      {!hideFloatingSocials && <FloatingSocials />}
+      {!hideFloatingSocials && <FloatingSocials contactConfig={contactConfig} />}
       <footer className="border-t border-border bg-card text-foreground">
 
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -178,14 +190,12 @@ export function SiteFooter({
                   </span>
                 </span>
               </Link>
-              <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                Helping professionals, creators, and businesses access 80+ professional and AI
-                subscriptions at 50%+ lower prices through a seamless gift voucher
-                activation process across India.
+              <p className="max-w-md text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap">
+                {brandDesc}
               </p>
               <div className="flex items-center gap-3 pt-1">
                 <a
-                  href="https://wa.me/918770066995?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F"
+                  href={`https://wa.me/${whatsapp}?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F`}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Chat on WhatsApp"
@@ -194,7 +204,7 @@ export function SiteFooter({
                   <WhatsAppIcon className="h-5 w-5 fill-current" />
                 </a>
                 <a
-                  href="mailto:support@spendsmartsubscriptions.in"
+                  href={`mailto:${email}`}
                   aria-label="Email us on Gmail"
                   className="grid h-10 w-10 place-items-center rounded-xl bg-soft/40 border border-border/10 text-foreground shadow-soft transition hover:opacity-90 hover:scale-105"
                 >
@@ -206,7 +216,7 @@ export function SiteFooter({
                   </svg>
                 </a>
                 <a
-                  href="tel:918770066995"
+                  href={`tel:${phone}`}
                   aria-label="Call Support"
                   className="grid h-10 w-10 place-items-center rounded-xl bg-soft/40 border border-border/10 text-foreground shadow-soft transition hover:opacity-90 hover:scale-105"
                 >
@@ -233,9 +243,9 @@ export function SiteFooter({
             <div className="lg:col-span-3">
               <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-primary border-b border-border/10 pb-2 mb-4">Reach Us</h3>
               <ul className="space-y-3.5 text-sm text-muted-foreground">
-                <li><a href="tel:918770066995" className="hover:text-primary transition-colors font-semibold text-foreground">+91 8770066995</a></li>
-                <li><a href="mailto:support@spendsmartsubscriptions.in" className="hover:text-primary transition-colors break-all">support@spendsmartsubscriptions.in</a></li>
-                <li className="text-xs">Mon–Sat, 10 AM – 8 PM IST</li>
+                <li><a href={`tel:${phone}`} className="hover:text-primary transition-colors font-semibold text-foreground">+{phone}</a></li>
+                <li><a href={`mailto:${email}`} className="hover:text-primary transition-colors break-all">{email}</a></li>
+                <li className="text-xs">{officeHours}</li>
                 <li className="text-xs text-muted-foreground/60">SpendSmartSubscriptions.in</li>
               </ul>
             </div>
@@ -243,7 +253,7 @@ export function SiteFooter({
 
           {/* Copyright Subfooter */}
           <div className="mt-16 pt-8 border-t border-border/15 text-center text-xs text-muted-foreground/60">
-            <p>© {new Date().getFullYear()} SpendSmart Subscriptions. All rights reserved.</p>
+            <p>{copyright}</p>
           </div>
         </div>
       </footer>

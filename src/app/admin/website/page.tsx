@@ -4,16 +4,17 @@ import { redirect } from 'next/navigation';
 import connectDB from '@/lib/mongodb';
 import ProductIcon from '@/features/shared/model/product-icon';
 import { getHomepageData, seedProductsIfEmpty } from '@/lib/homepage-data';
-import { HomepageManager } from '@/components/admin/homepage/homepage-manager';
-import type { ProductDoc } from '@/components/admin/homepage/product-library-tab';
-import type { ServiceCategory } from '@/components/admin/homepage/services-tab';
+import { getMarketingConfig } from '@/lib/marketing-data';
+import { WebsiteManager } from '@/components/admin/website/website-manager';
+import type { ProductDoc } from '@/components/admin/website/product-library-tab';
+import type { ServiceCategory } from '@/components/admin/website/services-tab';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Homepage Content — SpendSmart Admin',
+  title: 'Website Management — SpendSmart Admin',
 };
 
-export default async function AdminHomepagePage() {
+export default async function AdminWebsitePage() {
   const session = await getServerSession(authOptions);
   if (!session || session.user?.role !== 'admin') {
     redirect('/login');
@@ -35,10 +36,11 @@ export default async function AdminHomepagePage() {
     cloudinaryId: p.cloudinaryId,
   }));
 
-  // Fetch current section config
+  // Fetch current section configs
   const homepageData = await getHomepageData();
+  const marketingConfig = await getMarketingConfig();
 
-  // Helper to convert ResolvedProduct → ProductDoc (already compatible shape)
+  // Helper to convert ResolvedProduct → ProductDoc
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const toProductDoc = (p: any): ProductDoc => ({ ...p, _id: String(p._id) });
 
@@ -50,13 +52,16 @@ export default async function AdminHomepagePage() {
     tools: s.tools.map(toProductDoc),
   }));
 
+  const serializedMarketingConfig = JSON.parse(JSON.stringify(marketingConfig));
+
   return (
-    <HomepageManager
+    <WebsiteManager
       products={products}
       orbitInner={orbitInner}
       orbitOuter={orbitOuter}
       marqueeItems={marqueeItems}
       services={services}
+      marketingConfig={serializedMarketingConfig}
     />
   );
 }

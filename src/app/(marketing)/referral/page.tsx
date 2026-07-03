@@ -2,6 +2,9 @@ import { Share2, Wallet, Gift, Tag, Infinity as InfinityIcon, Check, ShieldCheck
 import { SiteHeader, SiteFooter } from "@/components/marketing/layout/site-chrome";
 import { ReferralForm } from "@/components/marketing/home/referral-form";
 import { Metadata } from "next";
+import { getMarketingConfig } from "@/lib/marketing-data";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Referral Program — Share the Savings, Earn Rewards",
@@ -12,7 +15,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ReferralPage() {
+export default async function ReferralPage() {
+  const marketingConfig = await getMarketingConfig();
+  const config = marketingConfig.referral;
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader />
@@ -26,11 +32,10 @@ export default function ReferralPage() {
               <Share2 className="h-4 w-4 sm:h-5 sm:w-5" /> Referral Program
             </span>
             <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-foreground">
-              Share the Savings. <span className="bg-gradient-to-r from-primary to-brand bg-clip-text text-transparent font-extrabold">Earn Rewards.</span>
+              {config.heroTitle}
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              Enjoying your savings with SpendSmart? Refer your friends, colleagues, or network and
-              get rewarded when they make a successful purchase.
+              {config.heroSubtitle}
             </p>
           </div>
         </section>
@@ -60,22 +65,20 @@ export default function ReferralPage() {
                     <Wallet className="h-6 w-6" />
                   </div>
                   <h3 className="font-display text-2xl font-black bg-gradient-to-r from-primary to-brand bg-clip-text text-transparent">
-                    Cash Reward
+                    {config.cashReward.title}
                   </h3>
                 </div>
                 <ul className="mt-6 space-y-4 text-[13px] sm:text-sm text-foreground/80">
                   <li className="flex items-start gap-3">
                     <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand" />
                     <span>
-                      Get <strong>₹1,000</strong> for referrals resulting in purchases{" "}
-                      <strong>above ₹4,000</strong>
+                      {config.cashReward.aboveAmountText}
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand" />
                     <span>
-                      Get <strong>₹500</strong> for referrals resulting in purchases{" "}
-                      <strong>below ₹4,000</strong>
+                      {config.cashReward.belowAmountText}
                     </span>
                   </li>
                 </ul>
@@ -94,20 +97,20 @@ export default function ReferralPage() {
                     <Gift className="h-6 w-6" />
                   </div>
                   <h3 className="font-display text-2xl font-black bg-gradient-to-r from-brand to-gold bg-clip-text text-transparent">
-                    Subscription Reward
+                    {config.subscriptionReward.title}
                   </h3>
                 </div>
                 <ul className="mt-6 space-y-4 text-[13px] sm:text-sm text-foreground/80">
                   <li className="flex items-start gap-3">
                     <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand" />
                     <span>
-                      Receive <strong>3 Months FREE</strong> on any subscription of your choice
+                      {config.subscriptionReward.desc1}
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand" />
                     <span>
-                      Can also be applied to your existing subscription as well
+                      {config.subscriptionReward.desc2}
                     </span>
                   </li>
                 </ul>
@@ -125,10 +128,9 @@ export default function ReferralPage() {
                   <Tag className="h-6 w-6" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-display text-xl font-bold text-foreground">Bonus for Your Referral</h3>
-                  <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                    Your referral receives an additional <strong className="text-foreground">₹500 OFF</strong> on
-                    their purchase when they join through your unique referral link.
+                  <h3 className="font-display text-xl font-bold text-foreground">{config.bonusTitle}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
+                    {config.bonusDesc}
                   </p>
                 </div>
               </div>
@@ -142,12 +144,9 @@ export default function ReferralPage() {
                   <ShieldCheck className="h-6 w-6" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-display text-xl font-bold text-foreground">Real-Time Performance Tracking</h3>
-                  <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                    All referral commissions are tracked transparently through your{" "}
-                    <strong className="text-foreground">unique referral link</strong>. Every registered
-                    referrer receives a personalized tracking link, allowing you to monitor referrals
-                    and earnings in real time.
+                  <h3 className="font-display text-xl font-bold text-foreground">{config.trackingTitle}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
+                    {config.trackingDesc}
                   </p>
                 </div>
               </div>
@@ -177,7 +176,10 @@ export default function ReferralPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter 
+        footerConfig={marketingConfig.footer}
+        contactConfig={marketingConfig.contact}
+      />
     </div>
   );
 }

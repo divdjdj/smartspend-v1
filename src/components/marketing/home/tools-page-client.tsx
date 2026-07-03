@@ -3,49 +3,59 @@
 import { useMemo, useState } from "react";
 import { Search, ArrowRight, Sparkles } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/marketing/layout/site-chrome";
-import { ALL_TOOLS } from "@/data/tools";
-import { Tool } from "@/types";
 import { LOGOS } from "@/data/logo-map";
 import { Button } from "@/components/ui/button";
 import Image, { StaticImageData } from "next/image";
- 
-const CATEGORIES = ["All", "Professional", "AI", "Developer", "Creative", "Product/Marketing", "Business/Operations", "OTT", "Credits"] as const;
+import type { IMarketingConfig } from "@/features/shared/model/marketing-config";
+import type { ProductDoc } from "@/components/admin/website/product-library-tab";
+
+const CATEGORIES = ["All", "Professional", "AI", "Developer", "Creative", "Productivity", "Marketing", "Credits", "Product/Marketing", "Business/Operations", "OTT"] as const;
 type Category = (typeof CATEGORIES)[number];
- 
+
 const CATEGORY_LABELS: Record<Category, string> = {
   All: "All",
   Professional: "Professional Tools",
   AI: "AI Assistants",
   Developer: "Developer Tools",
   Creative: "Design & Creative Tools",
+  Productivity: "Productivity",
+  Marketing: "Marketing",
   "Product/Marketing": "Product, Marketing & Growth",
   "Business/Operations": "Business & Operations",
   OTT: "OTT Platforms",
   Credits: "Platform Credits",
 };
+
+interface ToolsPageClientProps {
+  products: ProductDoc[];
+  config: IMarketingConfig['tools'];
+  contact: IMarketingConfig['contact'];
+  footer: IMarketingConfig['footer'];
+}
  
 
  
-export function ToolsPageClient() {
+export function ToolsPageClient({ products, config, contact, footer }: ToolsPageClientProps) {
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<Category>("All");
-
  
   const filtered = useMemo(() => {
-    return ALL_TOOLS.filter((t) => {
+    return products.filter((t) => {
       const matchesCat = cat === "All" || t.category === cat;
       const matchesQ = !query || t.name.toLowerCase().includes(query.toLowerCase());
       return matchesCat && matchesQ;
     });
-  }, [query, cat]);
+  }, [query, cat, products]);
  
   const grouped = useMemo(() => {
-    const groups: Record<Category, Tool[]> = {
+    const groups: Record<Category, ProductDoc[]> = {
       All: [],
       Professional: [],
       AI: [],
       Developer: [],
       Creative: [],
+      Productivity: [],
+      Marketing: [],
       "Product/Marketing": [],
       "Business/Operations": [],
       OTT: [],
@@ -77,10 +87,10 @@ export function ToolsPageClient() {
           
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" /> Direct Access &amp; Savings
+              <Sparkles className="h-3.5 w-3.5" /> {config.heroSubtitle}
             </span>
             <h1 className="mt-5 font-display text-lg font-extrabold tracking-tight text-foreground sm:text-xl lg:text-2xl max-w-xl leading-tight">
-              Explore <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent font-extrabold">80+ Most Demanded Subscriptions</span> Across Various Categories with Guaranteed Savings of <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent font-extrabold">50% &amp; More</span>.
+              {config.heroTitle}
             </h1>
  
             {/* search */}
@@ -137,6 +147,7 @@ export function ToolsPageClient() {
                       <ToolTile
                         key={`${t.name}-${t.category}`}
                         tool={t}
+                        whatsappNumber={contact.whatsappNumber}
                       />
                     ))}
                   </div>
@@ -150,10 +161,10 @@ export function ToolsPageClient() {
           <div className="rounded-3xl border border-primary/20 bg-card p-8 text-center shadow-elegant">
             <h2 className="font-display text-2xl font-bold text-foreground">Don&apos;t see what you need?</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              We source many more subscriptions on request. Drop us a message.
+              {config.requestDescription}
             </p>
             <a
-              href={`https://wa.me/918770066995?text=${encodeURIComponent("Hi, I'm looking for a subscription that isn't currently listed on your website. Could you please help me find it?")}`}
+              href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent("Hi, I'm looking for a subscription that isn't currently listed on your website. Could you please help me find it?")}`}
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/10 hover:bg-primary/95 transition-colors"
@@ -163,14 +174,14 @@ export function ToolsPageClient() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter footerConfig={footer} contactConfig={contact} />
  
 
     </div>
   );
 }
  
-function AllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: Tool; className?: string }) {
+function AllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: ProductDoc; className?: string }) {
   const [failed, setFailed] = useState(false);
   const nameLower = tool.name.toLowerCase();
 
@@ -402,8 +413,8 @@ function AllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: Tool; cla
     const override = LOCAL_OVERRIDES[tool.name];
     if (override) {
       src = override;
-    } else if (tool.logo) {
-      src = typeof tool.logo === "object" && tool.logo !== null && "src" in tool.logo ? tool.logo.src : tool.logo;
+    } else if (tool.iconUrl) {
+      src = tool.iconUrl;
     } else if (tool.slug) {
       src = `https://cdn.simpleicons.org/${tool.slug}/${tool.color ?? "0A66C2"}`;
     } else if (tool.domain) {
@@ -469,8 +480,10 @@ function AllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: Tool; cla
  
 function ToolTile({
   tool,
+  whatsappNumber,
 }: {
-  tool: Tool;
+  tool: ProductDoc;
+  whatsappNumber?: string;
 }) {
   return (
     <div
@@ -484,7 +497,7 @@ function ToolTile({
         {tool.name}
       </div>
       <a
-        href={`https://wa.me/918770066995?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
+        href={`https://wa.me/${whatsappNumber || '918770066995'}?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
         target="_blank"
         rel="noreferrer"
         className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-2.5 py-1.5 text-[10px] font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent"

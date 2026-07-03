@@ -13,6 +13,7 @@ import { ContactSection } from "@/components/marketing/home/main/contact-section
 import { ReferralProgramSection } from "@/components/marketing/home/main/referral-program-section";
 import { AboutSection } from "@/components/marketing/home/main/about-section";
 import type { ResolvedProduct } from "@/data/icon-registry";
+import type { IMarketingConfig } from "@/features/shared/model/marketing-config";
 
 export interface HomepageData {
   orbitInner:   ResolvedProduct[];
@@ -23,9 +24,10 @@ export interface HomepageData {
 
 interface HomePageClientProps {
   homepageData: HomepageData;
+  marketingConfig: IMarketingConfig;
 }
 
-export function HomePageClient({ homepageData }: HomePageClientProps) {
+export function HomePageClient({ homepageData, marketingConfig }: HomePageClientProps) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader />
@@ -64,9 +66,12 @@ export function HomePageClient({ homepageData }: HomePageClientProps) {
         <WhyChooseUsSection />
 
         {/* 9. REACH US */}
-        <ContactSection />
+        <ContactSection contactConfig={marketingConfig.contact} />
       </main>
-      <SiteFooter />
+      <SiteFooter 
+        footerConfig={marketingConfig.footer}
+        contactConfig={marketingConfig.contact}
+      />
     </div>
   );
 }
