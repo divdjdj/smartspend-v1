@@ -28,7 +28,43 @@ const CATEGORY_ORDER = [
   "Platform Credits",
 ];
 
-export function WishlistSection() {
+interface WishlistSectionProps {
+  communityConfig?: {
+    badgeText: string;
+    title: string;
+    titleHighlight: string;
+    description: string;
+    inviteLink: string;
+    buttonText: string;
+    footnote: string;
+  };
+}
+
+export function WishlistSection({ communityConfig }: WishlistSectionProps) {
+  const badgeText = communityConfig?.badgeText || "Early Access & Offers";
+  const title = communityConfig?.title || "Join Our WhatsApp Community";
+  const titleHighlight = communityConfig?.titleHighlight || "WhatsApp Community";
+  const description = communityConfig?.description || "Stay ahead of the curve. Get notified instantly about early drops, limited deal alerts, premium subscription slots, and member-only discounted subscription offers directly on your phone.";
+  const inviteLink = communityConfig?.inviteLink || "https://chat.whatsapp.com/JV2dxX7Xyje4K8Wqn1TZKk";
+  const buttonText = communityConfig?.buttonText || "Join Community Now";
+  const footnote = communityConfig?.footnote || "Free to Join • Cancel Anytime";
+
+  const renderTitle = () => {
+    if (!titleHighlight || !title.includes(titleHighlight)) {
+      return title;
+    }
+    const parts = title.split(titleHighlight);
+    return (
+      <>
+        {parts[0]}
+        <span className="bg-gradient-to-r from-emerald-500 to-teal-500 bg-clip-text text-transparent font-extrabold">
+          {titleHighlight}
+        </span>
+        {parts.slice(1).join(titleHighlight)}
+      </>
+    );
+  };
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
@@ -408,29 +444,29 @@ export function WishlistSection() {
 
               <div className="relative z-10 space-y-4">
                 <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-500 dark:text-emerald-400">
-                  <Sparkles className="h-3.5 w-3.5" /> Early Access &amp; Offers
+                  <Sparkles className="h-3.5 w-3.5" /> {badgeText}
                 </span>
                 <h3 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-                  Join Our <span className="bg-gradient-to-r from-emerald-500 to-teal-500 bg-clip-text text-transparent font-extrabold">WhatsApp Community</span>
+                  {renderTitle()}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Stay ahead of the curve. Get notified instantly about early drops, limited deal alerts, premium subscription slots, and member-only discounted subscription offers directly on your phone.
+                  {description}
                 </p>
               </div>
 
               <div className="relative z-10 mt-8 flex flex-col items-center gap-3">
                 <a
-                  href="https://chat.whatsapp.com/JV2dxX7Xyje4K8Wqn1TZKk"
+                  href={inviteLink}
                   target="_blank"
                   rel="noreferrer"
                   className="group w-full inline-flex items-center justify-center gap-3 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] py-4 text-base font-bold text-white shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <WhatsAppIcon className="transition-transform duration-300 group-hover:scale-110 h-5 w-5 fill-current" />
-                  Join Community Now
+                  {buttonText}
                 </a>
                 <span className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground/60 flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Free to Join &bull; Cancel Anytime
+                  {footnote}
                 </span>
               </div>
             </div>

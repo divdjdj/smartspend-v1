@@ -171,6 +171,15 @@ export const DEFAULT_MARKETING_CONFIG = {
   footer: {
     brandDesc: "Helping professionals, creators, and businesses access 80+ professional and AI subscriptions at 50%+ lower prices through a seamless gift voucher activation process across India.",
     copyright: "SpendSmart Subscriptions. All rights reserved.",
+  },
+  community: {
+    badgeText: "Early Access & Offers",
+    title: "Join Our WhatsApp Community",
+    titleHighlight: "WhatsApp Community",
+    description: "Stay ahead of the curve. Get notified instantly about early drops, limited deal alerts, premium subscription slots, and member-only discounted subscription offers directly on your phone.",
+    inviteLink: "https://chat.whatsapp.com/JV2dxX7Xyje4K8Wqn1TZKk",
+    buttonText: "Join Community Now",
+    footnote: "Free to Join • Cancel Anytime",
   }
 };
 
@@ -186,5 +195,20 @@ export async function getMarketingConfig(): Promise<IMarketingConfig> {
     config = await MarketingConfig.findOne().lean();
   }
   
-  return JSON.parse(JSON.stringify(config)) as IMarketingConfig;
+  const serialized = JSON.parse(JSON.stringify(config));
+  const finalConfig = {
+    ...DEFAULT_MARKETING_CONFIG,
+    ...serialized,
+    contact: { ...DEFAULT_MARKETING_CONFIG.contact, ...(serialized?.contact || {}) },
+    tools: { ...DEFAULT_MARKETING_CONFIG.tools, ...(serialized?.tools || {}) },
+    referral: { ...DEFAULT_MARKETING_CONFIG.referral, ...(serialized?.referral || {}) },
+    privacy: { ...DEFAULT_MARKETING_CONFIG.privacy, ...(serialized?.privacy || {}) },
+    faq: { ...DEFAULT_MARKETING_CONFIG.faq, ...(serialized?.faq || {}) },
+    howPricesAreLower: { ...DEFAULT_MARKETING_CONFIG.howPricesAreLower, ...(serialized?.howPricesAreLower || {}) },
+    about: { ...DEFAULT_MARKETING_CONFIG.about, ...(serialized?.about || {}) },
+    footer: { ...DEFAULT_MARKETING_CONFIG.footer, ...(serialized?.footer || {}) },
+    community: { ...DEFAULT_MARKETING_CONFIG.community, ...(serialized?.community || {}) },
+  };
+
+  return finalConfig as IMarketingConfig;
 }

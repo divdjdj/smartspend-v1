@@ -45,7 +45,7 @@ export function HomePageClient({ homepageData, marketingConfig }: HomePageClient
         <TopDemandSection categories={homepageData.services} />
 
         {/* 2. SUBSCRIPTION WISHLIST & WHATSAPP COMMUNITY */}
-        <WishlistSection />
+        <WishlistSection communityConfig={marketingConfig.community} />
 
         {/* ABOUT US */}
         <AboutSection />

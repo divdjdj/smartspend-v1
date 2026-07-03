@@ -141,8 +141,8 @@ function Ring({
     <div className={`absolute inset-0 ${className ?? ""}`}>
       {tools.map((t, i) => {
         const angle = (i / tools.length) * 2 * Math.PI - Math.PI / 2;
-        const x = 50 + radiusPct * Math.cos(angle);
-        const y = 50 + radiusPct * Math.sin(angle);
+        const x = (50 + radiusPct * Math.cos(angle)).toFixed(4);
+        const y = (50 + radiusPct * Math.sin(angle)).toFixed(4);
 
         return (
           <div

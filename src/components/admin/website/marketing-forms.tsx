@@ -405,3 +405,48 @@ export function HowPricesAreLowerForm({ config }: { config: IMarketingConfig }) 
     </BaseMarketingForm>
   );
 }
+
+export function CommunityForm({ config }: { config: IMarketingConfig }) {
+  return (
+    <BaseMarketingForm config={config} tabKey="community" title="WhatsApp Community" description="Manage the WhatsApp Community card settings.">
+      {(data, setData) => (
+        <div className="grid gap-4">
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label>Badge Text</Label>
+              <Input value={data.badgeText} onChange={(e) => setData({ ...data, badgeText: e.target.value })} />
+            </div>
+            <div className="space-y-2">
+              <Label>Invite Link</Label>
+              <Input value={data.inviteLink} onChange={(e) => setData({ ...data, inviteLink: e.target.value })} />
+            </div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label>Title</Label>
+              <Input value={data.title} onChange={(e) => setData({ ...data, title: e.target.value })} />
+            </div>
+            <div className="space-y-2">
+              <Label>Title Highlight (Text to highlight in gradient)</Label>
+              <Input value={data.titleHighlight} onChange={(e) => setData({ ...data, titleHighlight: e.target.value })} />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label>Description</Label>
+            <Textarea value={data.description} onChange={(e) => setData({ ...data, description: e.target.value })} rows={3} />
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label>Button Text</Label>
+              <Input value={data.buttonText} onChange={(e) => setData({ ...data, buttonText: e.target.value })} />
+            </div>
+            <div className="space-y-2">
+              <Label>Footnote Text</Label>
+              <Input value={data.footnote} onChange={(e) => setData({ ...data, footnote: e.target.value })} />
+            </div>
+          </div>
+        </div>
+      )}
+    </BaseMarketingForm>
+  );
+}

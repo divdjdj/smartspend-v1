@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { ProductLibraryTab, type ProductDoc } from './product-library-tab';
 import { OrbitTab }   from './orbit-tab';
 import { MarqueeTab } from './marquee-tab';
-import { GlobalContactForm, ToolsForm, ReferralForm, PrivacyForm, FaqForm, AboutForm, HowPricesAreLowerForm, FooterForm } from './marketing-forms';
+import { GlobalContactForm, ToolsForm, ReferralForm, PrivacyForm, FaqForm, AboutForm, HowPricesAreLowerForm, FooterForm, CommunityForm } from './marketing-forms';
 import type { IMarketingConfig } from '@/features/shared/model/marketing-config';
 import { ServiceCategory, ServicesTab } from './services-tab';
 
@@ -39,10 +39,38 @@ export function WebsiteManager({
   const [services,     setServices]     = useState<ServiceCategory[]>(initialServices);
 
   const [saving,  setSaving]  = useState(false);
+  const [resetting, setResetting] = useState(false);
   const [activeTab, setActiveTab] = useState('products');
 
   // ── Save homepage config ────────────────────────────────────────────────────
   // Note: Marketing tabs have their own save buttons in their respective forms.
+  async function resetHomepageLayout() {
+    if (!confirm('Are you sure you want to reset the layout (Orbit, Marquee, and Services) back to default static configuration? This will overwrite your current layout arrangement.')) {
+      return;
+    }
+    setResetting(true);
+    try {
+      const res = await fetch('/api/admin/homepage/config', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'reset' }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Reset failed');
+
+      setOrbitInner(data.data.orbitInner);
+      setOrbitOuter(data.data.orbitOuter);
+      setMarqueeItems(data.data.marqueeItems);
+      setServices(data.data.services);
+
+      toast.success('Homepage layout has been reset to defaults! Changes will propagate shortly.');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to reset homepage layout');
+    } finally {
+      setResetting(false);
+    }
+  }
+
   async function saveHomepageConfig() {
     setSaving(true);
     try {
@@ -97,12 +125,20 @@ export function WebsiteManager({
             </div>
 
             {isHomepageTab && activeTab !== 'products' && (
-              <Button onClick={saveHomepageConfig} disabled={saving} className="shrink-0">
-                {saving
-                  ? <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  : <Save className="h-4 w-4 mr-2" />}
-                Save Homepage Layout
-              </Button>
+              <div className="flex gap-2 shrink-0">
+                <Button variant="outline" onClick={resetHomepageLayout} disabled={resetting || saving}>
+                  {resetting
+                    ? <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    : <RotateCw className="h-4 w-4 mr-2" />}
+                  Reset Layout
+                </Button>
+                <Button onClick={saveHomepageConfig} disabled={saving || resetting}>
+                  {saving
+                    ? <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    : <Save className="h-4 w-4 mr-2" />}
+                  Save Homepage Layout
+                </Button>
+              </div>
             )}
           </div>
 
@@ -120,6 +156,7 @@ export function WebsiteManager({
                 <TabsTrigger value="orbit">Orbit</TabsTrigger>
                 <TabsTrigger value="marquee">Marquee</TabsTrigger>
                 <TabsTrigger value="services">Services</TabsTrigger>
+                <TabsTrigger value="community">WhatsApp Community</TabsTrigger>
                 <TabsTrigger value="contact">Global Contact</TabsTrigger>
                 <TabsTrigger value="tools">Tools Page</TabsTrigger>
                 <TabsTrigger value="referral">Referral</TabsTrigger>
@@ -159,6 +196,7 @@ export function WebsiteManager({
                 />
               </TabsContent>
 
+              <TabsContent value="community"><CommunityForm config={marketingConfig} /></TabsContent>
               <TabsContent value="contact"><GlobalContactForm config={marketingConfig} /></TabsContent>
               <TabsContent value="tools"><ToolsForm config={marketingConfig} /></TabsContent>
               <TabsContent value="referral"><ReferralForm config={marketingConfig} /></TabsContent>

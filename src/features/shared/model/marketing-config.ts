@@ -75,6 +75,15 @@ export interface IMarketingConfig extends Document {
     brandDesc: string;
     copyright: string;
   };
+  community: {
+    badgeText: string;
+    title: string;
+    titleHighlight: string;
+    description: string;
+    inviteLink: string;
+    buttonText: string;
+    footnote: string;
+  };
   updatedAt: Date;
 }
 
@@ -155,6 +164,15 @@ const MarketingConfigSchema = new Schema<IMarketingConfig, IMarketingConfigModel
     footer: {
       brandDesc: { type: String, required: true },
       copyright: { type: String, required: true },
+    },
+    community: {
+      badgeText: { type: String, required: true },
+      title: { type: String, required: true },
+      titleHighlight: { type: String, required: true },
+      description: { type: String, required: true },
+      inviteLink: { type: String, required: true },
+      buttonText: { type: String, required: true },
+      footnote: { type: String, required: true },
     }
   },
   {
