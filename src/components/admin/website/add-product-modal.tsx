@@ -22,8 +22,7 @@ import {
 } from '@/components/ui/dialog';
 
 const CATEGORIES = [
-  'AI', 'Professional', 'Creative', 'Developer', 'Productivity',
-  'Marketing', 'Credits', 'Business/Operations', 'OTT',
+  'AI', 'Professional', 'Creative', 'Developer', 'Credits', 'Business/Operations', 'OTT',
 ];
 
 interface AddProductModalProps {

@@ -9,7 +9,7 @@ import Image, { StaticImageData } from "next/image";
 import type { IMarketingConfig } from "@/features/shared/model/marketing-config";
 import type { ProductDoc } from "@/components/admin/website/product-library-tab";
 
-const CATEGORIES = ["All", "Professional", "AI", "Developer", "Creative", "Business/Operations", "OTT", "Credits", "Productivity", "Marketing"] as const;
+const CATEGORIES = ["All", "Professional", "AI", "Developer", "Creative", "Business/Operations", "OTT", "Credits"] as const;
 type Category = (typeof CATEGORIES)[number];
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -21,8 +21,6 @@ const CATEGORY_LABELS: Record<Category, string> = {
   "Business/Operations": "Business & Operations",
   OTT: "OTT Platforms",
   Credits: "Platform Credits",
-  Productivity: "Productivity",
-  Marketing: "Marketing",
 };
 
 interface ToolsPageClientProps {
@@ -57,8 +55,6 @@ export function ToolsPageClient({ products, config, contact, footer }: ToolsPage
       "Business/Operations": [],
       OTT: [],
       Credits: [],
-      Productivity: [],
-      Marketing: [],
     };
  
     filtered.forEach((t) => {
@@ -88,7 +84,7 @@ export function ToolsPageClient({ products, config, contact, footer }: ToolsPage
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" /> {config.heroSubtitle}
             </span>
-            <h1 className="mt-5 font-display text-lg font-extrabold tracking-tight text-foreground sm:text-xl lg:text-2xl max-w-xl leading-tight">
+            <h1 className="mt-5 font-display text-lg font-extrabold tracking-tight bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent sm:text-xl lg:text-2xl max-w-xl leading-tight">
               {config.heroTitle}
             </h1>
  
