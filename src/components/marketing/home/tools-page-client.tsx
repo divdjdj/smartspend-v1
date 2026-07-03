@@ -9,7 +9,7 @@ import Image, { StaticImageData } from "next/image";
 import type { IMarketingConfig } from "@/features/shared/model/marketing-config";
 import type { ProductDoc } from "@/components/admin/website/product-library-tab";
 
-const CATEGORIES = ["All", "Professional", "AI", "Developer", "Creative", "Productivity", "Marketing", "Credits", "Product/Marketing", "Business/Operations", "OTT"] as const;
+const CATEGORIES = ["All", "Professional", "AI", "Developer", "Creative", "Credits", "Product/Marketing", "Business/Operations", "OTT"] as const;
 type Category = (typeof CATEGORIES)[number];
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -18,8 +18,6 @@ const CATEGORY_LABELS: Record<Category, string> = {
   AI: "AI Assistants",
   Developer: "Developer Tools",
   Creative: "Design & Creative Tools",
-  Productivity: "Productivity",
-  Marketing: "Marketing",
   "Product/Marketing": "Product, Marketing & Growth",
   "Business/Operations": "Business & Operations",
   OTT: "OTT Platforms",
@@ -33,6 +31,7 @@ interface ToolsPageClientProps {
   footer: IMarketingConfig['footer'];
 }
  
+
 
  
 export function ToolsPageClient({ products, config, contact, footer }: ToolsPageClientProps) {
@@ -54,8 +53,6 @@ export function ToolsPageClient({ products, config, contact, footer }: ToolsPage
       AI: [],
       Developer: [],
       Creative: [],
-      Productivity: [],
-      Marketing: [],
       "Product/Marketing": [],
       "Business/Operations": [],
       OTT: [],
