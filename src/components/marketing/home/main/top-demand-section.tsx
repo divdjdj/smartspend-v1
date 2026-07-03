@@ -5,11 +5,11 @@ import Link from "next/link";
 import { TOP_DEMAND_CATEGORIES } from "@/data/tools";
 import { useState } from "react";
 import Image from "next/image";
-import { Tool } from "@/types";
 import { StaticImageData } from "next/image";
 import { LOGOS } from "@/data/logo-map";
+import type { ResolvedProduct } from "@/data/icon-registry";
 
-function TopDemandToolLogo({ tool, className = "h-full w-full" }: { tool: Tool; className?: string }) {
+function TopDemandToolLogo({ tool, className = "h-full w-full" }: { tool: ResolvedProduct; className?: string }) {
   const nameLower = tool.name.toLowerCase();
   const [failed, setFailed] = useState(false);
 
@@ -68,9 +68,9 @@ function TopDemandToolLogo({ tool, className = "h-full w-full" }: { tool: Tool; 
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="block h-full w-full object-contain">
           <defs>
             <linearGradient id="geminiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#9b72f3"/>
-              <stop offset="50%" stop-color="#4285f4"/>
-              <stop offset="100%" stop-color="#2b76f9"/>
+              <stop offset="0%" stopColor="#9b72f3"/>
+              <stop offset="50%" stopColor="#4285f4"/>
+              <stop offset="100%" stopColor="#2b76f9"/>
             </linearGradient>
           </defs>
           <path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#geminiGradient)"/>
@@ -124,8 +124,9 @@ function TopDemandToolLogo({ tool, className = "h-full w-full" }: { tool: Tool; 
     const override = LOGO_OVERRIDES_LOCAL[tool.name];
     if (override) {
       src = override;
-    } else if (tool.logo) {
-      src = tool.logo;
+    } else if (tool.iconUrl) {
+      // Cloudinary URL takes precedence
+      src = tool.iconUrl;
     } else if (tool.slug) {
       src = `https://cdn.simpleicons.org/${tool.slug}/${tool.color ?? "0A66C2"}`;
     }
@@ -167,9 +168,29 @@ function TopDemandToolLogo({ tool, className = "h-full w-full" }: { tool: Tool; 
   );
 }
 
-export function TopDemandSection() {
+interface TopDemandSectionProps {
+  categories?: { title: string; tools: ResolvedProduct[] }[];
+}
 
- 
+export function TopDemandSection({ categories: propCategories }: TopDemandSectionProps = {}) {
+  // Use DB categories if provided, otherwise fall back to static TOP_DEMAND_CATEGORIES
+  const displayCategories = (propCategories && propCategories.length > 0)
+    ? propCategories
+    : TOP_DEMAND_CATEGORIES.map((cat) => ({
+        title: cat.title,
+        tools: cat.tools.map((t, i) => ({
+          _id:      `static-${cat.title}-${i}`,
+          name:     t.name,
+          slug:     t.slug,
+          color:    t.color || '000000',
+          category: t.category,
+          domain:   t.domain,
+          iconUrl:  (t.logo && typeof t.logo === 'object' && 'src' in t.logo)
+                      ? (t.logo as StaticImageData).src
+                      : undefined,
+        })) as ResolvedProduct[],
+      }));
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 relative">
       <div className="text-center">
@@ -185,7 +206,7 @@ export function TopDemandSection() {
       </div>
  
       <div className="mt-12 space-y-14">
-        {TOP_DEMAND_CATEGORIES.map((cat) => (
+        {displayCategories.map((cat) => (
           <div key={cat.title}>
             <div className="mb-6 flex items-center gap-4">
               <h3 className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">

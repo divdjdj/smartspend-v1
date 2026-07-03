@@ -14,7 +14,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, ListIcon, UsersIcon, CommandIcon, Share2Icon, CreditCardIcon, SettingsIcon } from "lucide-react"
+import { LayoutDashboardIcon, ListIcon, UsersIcon, CommandIcon, Share2Icon, CreditCardIcon, SettingsIcon, HomeIcon } from "lucide-react"
 import Link from "next/link"
 
 const data = {
@@ -32,6 +32,7 @@ const data = {
         />
       ),
     },
+   
     {
       title: "Partners",
       url: "/admin/partner",
@@ -77,6 +78,14 @@ const data = {
       url: "/admin/settings",
       icon: (
         <SettingsIcon
+        />
+      ),
+    },
+     {
+      title: "Website Management",
+      url: "/admin/homepage",
+      icon: (
+        <HomeIcon
         />
       ),
     },

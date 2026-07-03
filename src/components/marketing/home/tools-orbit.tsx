@@ -2,24 +2,27 @@ import { useState } from "react";
 import { ORBIT_INNER, ORBIT_OUTER, logoUrl } from "@/data/tools";
 import { Tool } from "@/types";
 import Image from "next/image";
+import type { ResolvedProduct } from "@/data/icon-registry";
+import { resolveIconSrc } from "@/data/icon-registry";
 
-function OrbitToolLogo({ tool, className = "h-7 w-7 sm:h-10 sm:w-10" }: { tool: Tool; className?: string }) {
+function OrbitToolLogo({ tool, className = "h-7 w-7 sm:h-10 sm:w-10" }: { tool: ResolvedProduct; className?: string }) {
   const name = tool.name.toLowerCase();
   
-  // Resolve image source
-  let src: string | undefined = undefined;
-  if (name.includes("coursera")) {
-    src = "https://cdn.simpleicons.org/coursera/0056D2";
-  } else if (name.includes("perplexity")) {
-    src = "https://cdn.simpleicons.org/perplexity/1F1F1F";
-  } else if (name.includes("nordvpn") || name.includes("nord vpn")) {
-    src = "https://cdn.simpleicons.org/nordvpn/4687FF";
-  } else if (tool.logo) {
-    src = typeof tool.logo === "object" && tool.logo !== null && "src" in tool.logo ? tool.logo.src : tool.logo;
-  } else if (tool.slug) {
-    src = logoUrl(tool);
-  } else if (tool.domain) {
-    src = `https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`;
+  // Resolve image source via icon-registry (Cloudinary → static → SVG override → simpleicons)
+  const registrySrc = resolveIconSrc(tool);
+  let src: string | undefined = typeof registrySrc === 'string'
+    ? registrySrc
+    : (typeof registrySrc === 'object' && registrySrc !== null && 'src' in registrySrc
+        ? (registrySrc as { src: string }).src
+        : undefined);
+
+  // Fallback chains for when registry returns undefined
+  if (!src) {
+    if (name.includes('coursera'))  src = 'https://cdn.simpleicons.org/coursera/0056D2';
+    else if (name.includes('perplexity')) src = 'https://cdn.simpleicons.org/perplexity/1F1F1F';
+    else if (name.includes('nordvpn') || name.includes('nord vpn')) src = 'https://cdn.simpleicons.org/nordvpn/4687FF';
+    else if (tool.slug)   src = logoUrl(tool as unknown as Tool);
+    else if (tool.domain) src = `https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`;
   }
 
   const [failed, setFailed] = useState(false);
@@ -79,7 +82,22 @@ function OrbitToolLogo({ tool, className = "h-7 w-7 sm:h-10 sm:w-10" }: { tool: 
   );
 }
 
-export function ToolsOrbit() {
+export interface ToolsOrbitProps {
+  orbitInner?: ResolvedProduct[];
+  orbitOuter?: ResolvedProduct[];
+}
+
+export function ToolsOrbit({ orbitInner: propsInner, orbitOuter: propsOuter }: ToolsOrbitProps = {}) {
+  // Convert static Tool[] to ResolvedProduct[] shape for fallback
+  const toResolved = (tools: Tool[]): ResolvedProduct[] => tools.map((t, i) => ({
+    _id: `static-${i}`, name: t.name, slug: t.slug, color: t.color || '000000',
+    category: t.category, domain: t.domain,
+    iconUrl: (t.logo && typeof t.logo === 'object' && 'src' in t.logo) ? (t.logo as {src: string}).src : undefined,
+  }));
+
+  const innerTools = propsInner && propsInner.length > 0 ? propsInner : toResolved(ORBIT_INNER);
+  const outerTools = propsOuter && propsOuter.length > 0 ? propsOuter : toResolved(ORBIT_OUTER);
+
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[340px] overflow-visible sm:max-w-[480px] lg:max-w-[500px] xl:max-w-[560px]">
       {/* Visual ring tracks */}
@@ -104,8 +122,8 @@ export function ToolsOrbit() {
         </div>
       </div>
 
-      <Ring tools={ORBIT_OUTER} radiusPct={42} className="animate-orbit" />
-      <Ring tools={ORBIT_INNER} radiusPct={27} className="animate-orbit-reverse" />
+      <Ring tools={outerTools} radiusPct={42} className="animate-orbit" />
+      <Ring tools={innerTools} radiusPct={27} className="animate-orbit-reverse" />
     </div>
   );
 }
@@ -115,7 +133,7 @@ function Ring({
   radiusPct,
   className,
 }: {
-  tools: Tool[];
+  tools: ResolvedProduct[];
   radiusPct: number;
   className?: string;
 }) {

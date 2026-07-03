@@ -1,13 +1,38 @@
 "use client";
 
-import { MARQUEE_TOOLS } from "@/data/tools";
 import Image from "next/image";
+import { MARQUEE_TOOLS } from "@/data/tools";
+import type { ResolvedProduct } from "@/data/icon-registry";
 
-export function MarqueeSection() {
+interface MarqueeSectionProps {
+  marqueeItems?: ResolvedProduct[];
+}
+
+export function MarqueeSection({ marqueeItems }: MarqueeSectionProps = {}) {
+  // Use DB items if provided, otherwise fall back to static MARQUEE_TOOLS
+  const items: ResolvedProduct[] = marqueeItems && marqueeItems.length > 0
+    ? marqueeItems
+    : MARQUEE_TOOLS.map((t, i) => ({
+        _id:      `static-${i}`,
+        name:     t.name,
+        slug:     t.slug,
+        color:    t.color || '000000',
+        category: t.category,
+        domain:   t.domain,
+      }));
+
+  // Resolve display icon for a marquee item
+  function getLogoSrc(item: ResolvedProduct): string {
+    if (item.iconUrl) return item.iconUrl;
+    if (item.domain)  return `https://www.google.com/s2/favicons?domain=${item.domain}&sz=128`;
+    if (item.slug)    return `https://cdn.simpleicons.org/${item.slug}/${item.color ?? '000000'}`;
+    return `https://www.google.com/s2/favicons?domain=google.com&sz=128`;
+  }
+
+  const tripled = [...items, ...items, ...items];
+
   return (
     <section className="relative mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 overflow-hidden">
-
-
       {/* Marquee Track container */}
       <div className="relative overflow-hidden py-6 bg-gradient-to-b from-card/10 via-card/30 to-transparent rounded-3xl border border-border/10 p-4 sm:p-6">
         {/* Left Side Fade Shadow */}
@@ -18,37 +43,33 @@ export function MarqueeSection() {
         {/* Single Scrolling Flow */}
         <div className="flex overflow-hidden select-none">
           <div className="flex w-max items-center gap-5 px-2 animate-marquee">
-            {[...MARQUEE_TOOLS, ...MARQUEE_TOOLS, ...MARQUEE_TOOLS].map((t, i) => {
-              let logoSrc = `https://www.google.com/s2/favicons?domain=${t.domain}&sz=128`;
-              if (t.name === "Lead.CM" || t.name === "Textshift" || t.name === "Guidless Pro" || t.name === "Otter.ai") {
-                if (t.logo && typeof t.logo === "object" && "src" in t.logo) {
-                  logoSrc = t.logo.src;
-                }
-              }
+            {tripled.map((item, i) => {
+              const logoSrc = getLogoSrc(item);
               return (
                 <div
-                  key={`${t.name}-${i}`}
+                  key={`${item.name}-${i}`}
                   className="group flex shrink-0 items-center gap-3 rounded-full border border-border/50 bg-card/60 py-2.5 pl-3 pr-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] hover:border-primary/40 hover:bg-card hover:shadow-md hover:shadow-primary/5 cursor-pointer"
-                  title={t.name}
+                  title={item.name}
                 >
-                  {/* Circular Logo Frame with white background to make brand logos look perfect */}
+                  {/* Circular Logo Frame */}
                   <div className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white p-1.5 shadow-md ring-1 ring-border/10 overflow-hidden">
                     <Image
                       width={48}
                       height={48}
                       src={logoSrc}
-                      alt={t.name}
+                      alt={item.name}
                       loading="lazy"
+                      unoptimized
                       className="h-full w-full object-contain object-center"
                       onError={(e) => {
-                        // Fallback to simpleicons or a default fallback
-                        (e.target as HTMLImageElement).src = `https://cdn.simpleicons.org/${t.slug || "google"}`;
+                        (e.target as HTMLImageElement).src =
+                          `https://cdn.simpleicons.org/${item.slug || 'google'}`;
                       }}
                     />
                   </div>
                   {/* Subscription Name */}
                   <span className="whitespace-nowrap text-xs font-bold tracking-tight text-foreground/80 transition-colors group-hover:text-foreground">
-                    {t.name}
+                    {item.name}
                   </span>
                 </div>
               );

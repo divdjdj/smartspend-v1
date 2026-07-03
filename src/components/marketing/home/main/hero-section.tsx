@@ -4,6 +4,7 @@ import { Users, Zap, Handshake, Tag, Sparkles, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ToolsOrbit } from "@/components/marketing/home/tools-orbit";
 import { WhatsAppIcon } from "@/components/marketing/layout/site-chrome";
+import type { ResolvedProduct } from "@/data/icon-registry";
 
 const HERO_STATS = [
   { value: "850+", label: "Professionals Served", icon: Users, color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
@@ -12,7 +13,12 @@ const HERO_STATS = [
   { value: "50%+", label: "Guaranteed Savings", icon: Tag, color: "text-rose-500 bg-rose-500/10 border-rose-500/20" },
 ];
 
-export function HeroSection() {
+interface HeroSectionProps {
+  orbitInner?: ResolvedProduct[];
+  orbitOuter?: ResolvedProduct[];
+}
+
+export function HeroSection({ orbitInner, orbitOuter }: HeroSectionProps = {}) {
   return (
     <section className="relative overflow-hidden bg-background py-16 sm:py-20 lg:py-28">
       {/* Premium Background Decorative Elements */}
@@ -90,7 +96,7 @@ export function HeroSection() {
         <div className="lg:col-span-5 relative flex flex-col items-center justify-center mt-8 lg:mt-0">
           <div className="absolute -inset-4 rounded-full bg-primary/5 opacity-50 blur-3xl" aria-hidden />
           <div className="relative z-10 w-full transition-transform duration-500 hover:scale-[1.02]">
-            <ToolsOrbit />
+            <ToolsOrbit orbitInner={orbitInner} orbitOuter={orbitOuter} />
           </div>
         </div>
       </div>

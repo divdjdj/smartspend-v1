@@ -12,20 +12,35 @@ import { TestimonialsSection } from "@/components/marketing/home/main/testimonia
 import { ContactSection } from "@/components/marketing/home/main/contact-section";
 import { ReferralProgramSection } from "@/components/marketing/home/main/referral-program-section";
 import { AboutSection } from "@/components/marketing/home/main/about-section";
+import type { ResolvedProduct } from "@/data/icon-registry";
 
-export function HomePageClient() {
+export interface HomepageData {
+  orbitInner:   ResolvedProduct[];
+  orbitOuter:   ResolvedProduct[];
+  marqueeItems: ResolvedProduct[];
+  services:     { title: string; tools: ResolvedProduct[] }[];
+}
+
+interface HomePageClientProps {
+  homepageData: HomepageData;
+}
+
+export function HomePageClient({ homepageData }: HomePageClientProps) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader />
       <main className="flex-1">
         {/* HERO */}
-        <HeroSection />
+        <HeroSection
+          orbitInner={homepageData.orbitInner}
+          orbitOuter={homepageData.orbitOuter}
+        />
 
         {/* LOGO MARQUEE */}
-        <MarqueeSection />
+        <MarqueeSection marqueeItems={homepageData.marqueeItems} />
 
         {/* 1. TOP-DEMAND LOGO GRID */}
-        <TopDemandSection />
+        <TopDemandSection categories={homepageData.services} />
 
         {/* 2. SUBSCRIPTION WISHLIST & WHATSAPP COMMUNITY */}
         <WishlistSection />
