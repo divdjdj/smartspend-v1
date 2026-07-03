@@ -165,7 +165,7 @@ function Ring({
                   <div className="absolute inset-0 rounded-full bg-primary opacity-0 transition group-hover:opacity-[0.06]" />
                   <OrbitToolLogo tool={t} className="h-5 w-5 sm:h-10 sm:w-10" />
                 </div>
-                <span className="block max-w-[64px] sm:max-w-[120px] truncate sm:whitespace-nowrap text-center text-[7.5px] sm:text-[11px] font-bold leading-tight text-muted-foreground">
+                <span className="hidden sm:block max-w-[120px] sm:whitespace-nowrap text-center text-[11px] font-bold leading-tight text-muted-foreground">
                   {t.name}
                 </span>
               </div>

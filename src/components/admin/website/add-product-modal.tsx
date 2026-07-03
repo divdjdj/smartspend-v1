@@ -23,7 +23,7 @@ import {
 
 const CATEGORIES = [
   'AI', 'Professional', 'Creative', 'Developer', 'Productivity',
-  'Marketing', 'Credits', 'Product/Marketing', 'Business/Operations', 'OTT',
+  'Marketing', 'Credits', 'Business/Operations', 'OTT',
 ];
 
 interface AddProductModalProps {
