@@ -44,14 +44,6 @@ export function HeroSection({ orbitInner, orbitOuter }: HeroSectionProps = {}) {
 
           <div className="mt-6 h-[2px] w-24 bg-gradient-to-r from-primary via-emerald-500 to-teal-500 rounded-full" />
 
-          {/* Mobile Orbit Visual - Inserted between Heading and Description */}
-          <div className="block lg:hidden my-8 relative flex flex-col items-center justify-center">
-            <div className="absolute -inset-4 rounded-full bg-primary/5 opacity-50 blur-3xl" aria-hidden />
-            <div className="relative z-10 w-full transition-transform duration-500 hover:scale-[1.02]">
-              <ToolsOrbit orbitInner={orbitInner} orbitOuter={orbitOuter} />
-            </div>
-          </div>
-
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl lg:leading-relaxed">
             We help professionals and businesses access premium subscriptions across various categories, including Professional, AI, Design, Productivity and more, through official gift vouchers with 50%+ savings.
           </p>
@@ -75,6 +67,14 @@ export function HeroSection({ orbitInner, orbitOuter }: HeroSectionProps = {}) {
                 WhatsApp Us
               </a>
             </Button>
+          </div>
+
+          {/* Mobile Orbit Visual - Inserted below the heading/content */}
+          <div className="block lg:hidden my-8 relative flex flex-col items-center justify-center">
+            <div className="absolute -inset-4 rounded-full bg-primary/5 opacity-50 blur-3xl" aria-hidden />
+            <div className="relative z-10 w-full transition-transform duration-500 hover:scale-[1.02]">
+              <ToolsOrbit orbitInner={orbitInner} orbitOuter={orbitOuter} />
+            </div>
           </div>
 
           {/* Grid Stats */}
