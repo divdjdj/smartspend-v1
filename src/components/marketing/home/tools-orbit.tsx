@@ -30,7 +30,7 @@ function OrbitToolLogo({ tool, className = "h-7 w-7 sm:h-10 sm:w-10" }: { tool: 
   if (!src || failed) {
     return (
       <div
-        className={`grid place-items-center rounded-full font-display text-[11px] font-extrabold uppercase tracking-tight text-white ${className}`}
+        className={`grid place-items-center rounded-full font-display text-[7px] sm:text-[11px] font-extrabold uppercase tracking-tight text-white ${className}`}
         style={{ backgroundColor: `#${tool.color ?? "0A66C2"}` }}
         title={tool.name}
       >
@@ -159,13 +159,13 @@ function Ring({
             >
               <div className="flex flex-col items-center gap-1.5">
                 <div
-                  className="group relative grid h-12 w-12 place-items-center overflow-hidden rounded-full bg-card border border-border shadow-sm transition-transform hover:scale-110 sm:h-16 sm:w-16"
+                  className="group relative grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-card border border-border shadow-sm transition-transform hover:scale-110 sm:h-16 sm:w-16"
                   title={t.name}
                 >
                   <div className="absolute inset-0 rounded-full bg-primary opacity-0 transition group-hover:opacity-[0.06]" />
-                  <OrbitToolLogo tool={t} className="h-7 w-7 sm:h-10 sm:w-10" />
+                  <OrbitToolLogo tool={t} className="h-5 w-5 sm:h-10 sm:w-10" />
                 </div>
-                <span className="hidden sm:block max-w-[96px] whitespace-nowrap text-center text-[9px] font-semibold leading-tight text-muted-foreground sm:max-w-[120px] sm:text-[11px]">
+                <span className="block max-w-[64px] sm:max-w-[120px] truncate sm:whitespace-nowrap text-center text-[7.5px] sm:text-[11px] font-bold leading-tight text-muted-foreground">
                   {t.name}
                 </span>
               </div>

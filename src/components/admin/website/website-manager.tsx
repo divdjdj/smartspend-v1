@@ -11,6 +11,7 @@ import { MarqueeTab } from './marquee-tab';
 import { GlobalContactForm, ToolsForm, ReferralForm, PrivacyForm, FaqForm, AboutForm, HowPricesAreLowerForm, FooterForm, CommunityForm } from './marketing-forms';
 import type { IMarketingConfig } from '@/features/shared/model/marketing-config';
 import { ServiceCategory, ServicesTab } from './services-tab';
+import { EditProductModal } from './edit-product-modal';
 
 interface WebsiteManagerProps {
   products:    ProductDoc[];
@@ -41,6 +42,63 @@ export function WebsiteManager({
   const [saving,  setSaving]  = useState(false);
   const [resetting, setResetting] = useState(false);
   const [activeTab, setActiveTab] = useState('products');
+
+  const [editingProduct, setEditingProduct] = useState<ProductDoc | null>(null);
+  const [showEditModal,  setShowEditModal]  = useState(false);
+
+  // ── Edit/Delete Handlers ──────────────────────────────────────────────────
+  const handleEditProduct = useCallback((product: ProductDoc) => {
+    setEditingProduct(product);
+    setShowEditModal(true);
+  }, []);
+
+  const handleProductUpdated = useCallback((updated: ProductDoc) => {
+    setProducts((prev) => prev.map((p) => p._id === updated._id ? updated : p));
+    
+    // Also update any layout section states containing this product
+    const updateInList = (list: ProductDoc[]) =>
+      list.map((p) => p._id === updated._id ? updated : p);
+
+    setOrbitInner((prev) => updateInList(prev));
+    setOrbitOuter((prev) => updateInList(prev));
+    setMarqueeItems((prev) => updateInList(prev));
+    setServices((prev) =>
+      prev.map((s) => ({
+        ...s,
+        tools: updateInList(s.tools),
+      }))
+    );
+  }, []);
+
+  const handleProductDelete = useCallback(async (id: string, name: string) => {
+    if (!confirm(`Delete "${name}" from the library? This will also remove it from all layout sections and cannot be undone.`)) {
+      return;
+    }
+    try {
+      const res = await fetch(`/api/admin/homepage/products/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Delete failed');
+
+      // Update shared products list
+      setProducts((prev) => prev.filter((p) => p._id !== id));
+
+      // Remove from layout sections
+      const filterFromList = (list: ProductDoc[]) => list.filter((p) => p._id !== id);
+      setOrbitInner((prev) => filterFromList(prev));
+      setOrbitOuter((prev) => filterFromList(prev));
+      setMarqueeItems((prev) => filterFromList(prev));
+      setServices((prev) =>
+        prev.map((s) => ({
+          ...s,
+          tools: filterFromList(s.tools),
+        }))
+      );
+
+      toast.success(`"${name}" has been deleted.`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Delete failed');
+    }
+  }, []);
 
   // ── Save homepage config ────────────────────────────────────────────────────
   // Note: Marketing tabs have their own save buttons in their respective forms.
@@ -82,6 +140,7 @@ export function WebsiteManager({
           title: s.title,
           tools: s.tools.map((t) => t._id),
         })),
+        productsOrder: products.map((p) => p._id),
       };
 
       const res  = await fetch('/api/admin/homepage/config', {
@@ -181,6 +240,8 @@ export function WebsiteManager({
                   orbitOuter={orbitOuter}
                   allProducts={products}
                   onChange={handleOrbitChange}
+                  onEditProduct={handleEditProduct}
+                  onDeleteProduct={handleProductDelete}
                 />
               </TabsContent>
 
@@ -189,6 +250,8 @@ export function WebsiteManager({
                   items={marqueeItems}
                   allProducts={products}
                   onChange={setMarqueeItems}
+                  onEditProduct={handleEditProduct}
+                  onDeleteProduct={handleProductDelete}
                 />
               </TabsContent>
 
@@ -197,6 +260,8 @@ export function WebsiteManager({
                   categories={services}
                   allProducts={products}
                   onChange={setServices}
+                  onEditProduct={handleEditProduct}
+                  onDeleteProduct={handleProductDelete}
                 />
               </TabsContent>
 
@@ -213,6 +278,16 @@ export function WebsiteManager({
           </div>
         </div>
       </div>
+
+      <EditProductModal
+        product={editingProduct}
+        open={showEditModal}
+        onClose={() => {
+          setShowEditModal(false);
+          setEditingProduct(null);
+        }}
+        onUpdated={handleProductUpdated}
+      />
     </div>
   );
 }

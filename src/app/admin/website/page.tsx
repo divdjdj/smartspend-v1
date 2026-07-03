@@ -24,7 +24,7 @@ export default async function AdminWebsitePage() {
   await seedProductsIfEmpty();
 
   // Fetch all products for the library
-  const rawProducts = await ProductIcon.find().sort({ name: 1 }).lean();
+  const rawProducts = await ProductIcon.find().sort({ order: 1, name: 1 }).lean();
   const products: ProductDoc[] = rawProducts.map((p) => ({
     _id:          p._id.toString(),
     name:         p.name,

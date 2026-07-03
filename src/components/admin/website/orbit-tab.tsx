@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { ChevronUp, ChevronDown, Plus, X, Search } from 'lucide-react';
+import { ChevronUp, ChevronDown, Plus, X, Search, Pencil, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { Input } from '@/components/ui/input';
 import type { ProductDoc } from './product-library-tab';
@@ -11,9 +11,11 @@ interface RingEditorProps {
   items:    ProductDoc[];
   onChange: (items: ProductDoc[]) => void;
   allProducts: ProductDoc[];
+  onEditProduct: (product: ProductDoc) => void;
+  onDeleteProduct: (id: string, name: string) => void;
 }
 
-function RingEditor({ label, items, onChange, allProducts }: RingEditorProps) {
+function RingEditor({ label, items, onChange, allProducts, onEditProduct, onDeleteProduct }: RingEditorProps) {
   const [search, setSearch] = useState('');
   const [open,   setOpen]   = useState(false);
 
@@ -60,15 +62,21 @@ function RingEditor({ label, items, onChange, allProducts }: RingEditorProps) {
 
             <span className="flex-1 text-sm font-medium truncate">{item.name}</span>
 
-            {/* Reorder */}
+            {/* Reorder, Edit, Delete */}
             <div className="flex gap-0.5 shrink-0">
-              <button onClick={() => move(idx, -1)} disabled={idx === 0} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30">
+              <button onClick={() => move(idx, -1)} disabled={idx === 0} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30" title="Move Up">
                 <ChevronUp className="h-3.5 w-3.5" />
               </button>
-              <button onClick={() => move(idx, 1)} disabled={idx === items.length - 1} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30">
+              <button onClick={() => move(idx, 1)} disabled={idx === items.length - 1} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30" title="Move Down">
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
-              <button onClick={() => remove(idx)} className="h-6 w-6 flex items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive">
+              <button onClick={() => onEditProduct(item)} className="h-6 w-6 flex items-center justify-center rounded hover:bg-primary/10 hover:text-primary" title="Edit Product Details">
+                <Pencil className="h-3.5 w-3.5" />
+              </button>
+              <button onClick={() => onDeleteProduct(item._id, item.name)} className="h-6 w-6 flex items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive" title="Delete Product completely">
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
+              <button onClick={() => remove(idx)} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted hover:text-foreground border border-transparent hover:border-border" title="Remove from Ring">
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -126,16 +134,18 @@ interface OrbitTabProps {
   orbitOuter:  ProductDoc[];
   allProducts: ProductDoc[];
   onChange:    (inner: ProductDoc[], outer: ProductDoc[]) => void;
+  onEditProduct: (product: ProductDoc) => void;
+  onDeleteProduct: (id: string, name: string) => void;
 }
 
-export function OrbitTab({ orbitInner, orbitOuter, allProducts, onChange }: OrbitTabProps) {
+export function OrbitTab({ orbitInner, orbitOuter, allProducts, onChange, onEditProduct, onDeleteProduct }: OrbitTabProps) {
   const handleInner = useCallback((items: ProductDoc[]) => onChange(items, orbitOuter), [orbitOuter, onChange]);
   const handleOuter = useCallback((items: ProductDoc[]) => onChange(orbitInner, items), [orbitInner, onChange]);
 
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      <RingEditor label="Inner Ring" items={orbitInner} onChange={handleInner} allProducts={allProducts} />
-      <RingEditor label="Outer Ring" items={orbitOuter} onChange={handleOuter} allProducts={allProducts} />
+      <RingEditor label="Inner Ring" items={orbitInner} onChange={handleInner} allProducts={allProducts} onEditProduct={onEditProduct} onDeleteProduct={onDeleteProduct} />
+      <RingEditor label="Outer Ring" items={orbitOuter} onChange={handleOuter} allProducts={allProducts} onEditProduct={onEditProduct} onDeleteProduct={onDeleteProduct} />
     </div>
   );
 }

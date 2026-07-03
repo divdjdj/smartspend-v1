@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronUp, ChevronDown, Plus, X, Search } from 'lucide-react';
+import { ChevronUp, ChevronDown, Plus, X, Search, Pencil, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { Input } from '@/components/ui/input';
 import type { ProductDoc } from './product-library-tab';
@@ -10,9 +10,11 @@ interface MarqueeTabProps {
   items:       ProductDoc[];
   allProducts: ProductDoc[];
   onChange:    (items: ProductDoc[]) => void;
+  onEditProduct: (product: ProductDoc) => void;
+  onDeleteProduct: (id: string, name: string) => void;
 }
 
-export function MarqueeTab({ items, allProducts, onChange }: MarqueeTabProps) {
+export function MarqueeTab({ items, allProducts, onChange, onEditProduct, onDeleteProduct }: MarqueeTabProps) {
   const [search, setSearch] = useState('');
   const [open,   setOpen]   = useState(false);
 
@@ -65,15 +67,21 @@ export function MarqueeTab({ items, allProducts, onChange }: MarqueeTabProps) {
             <span className="flex-1 text-sm font-medium truncate">{item.name}</span>
             <span className="text-xs text-muted-foreground shrink-0">{item.category}</span>
 
-            {/* Reorder + remove */}
+            {/* Reorder, Edit, Delete */}
             <div className="flex gap-0.5 shrink-0">
-              <button onClick={() => move(idx, -1)} disabled={idx === 0} className="h-7 w-7 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30">
+              <button onClick={() => move(idx, -1)} disabled={idx === 0} className="h-7 w-7 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30" title="Move Up">
                 <ChevronUp className="h-4 w-4" />
               </button>
-              <button onClick={() => move(idx, 1)} disabled={idx === items.length - 1} className="h-7 w-7 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30">
+              <button onClick={() => move(idx, 1)} disabled={idx === items.length - 1} className="h-7 w-7 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30" title="Move Down">
                 <ChevronDown className="h-4 w-4" />
               </button>
-              <button onClick={() => remove(idx)} className="h-7 w-7 flex items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive">
+              <button onClick={() => onEditProduct(item)} className="h-7 w-7 flex items-center justify-center rounded hover:bg-primary/10 hover:text-primary" title="Edit Product Details">
+                <Pencil className="h-4 w-4" />
+              </button>
+              <button onClick={() => onDeleteProduct(item._id, item.name)} className="h-7 w-7 flex items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive" title="Delete Product completely">
+                <Trash2 className="h-4 w-4" />
+              </button>
+              <button onClick={() => remove(idx)} className="h-7 w-7 flex items-center justify-center rounded hover:bg-muted hover:text-foreground border border-transparent hover:border-border" title="Remove from Marquee">
                 <X className="h-4 w-4" />
               </button>
             </div>

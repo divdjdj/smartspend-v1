@@ -19,7 +19,7 @@ export default async function Page() {
   await connectDB();
   
   // Fetch products and marketing config
-  const rawProducts = await ProductIcon.find().sort({ name: 1 }).lean();
+  const rawProducts = await ProductIcon.find().sort({ order: 1, name: 1 }).lean();
   const config = await getMarketingConfig();
 
   // Convert to plain objects for client component

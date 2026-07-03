@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback } from 'react';
-import { Plus, Trash2, Search, Loader2, UploadCloud, Pencil } from 'lucide-react';
+import { Plus, Trash2, Search, Loader2, UploadCloud, Pencil, ChevronUp, ChevronDown } from 'lucide-react';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ export interface ProductDoc {
   domain?:      string;
   iconUrl?:     string;
   cloudinaryId?: string;
+  order?:       number;
 }
 
 interface ProductLibraryTabProps {
@@ -71,6 +72,25 @@ export function ProductLibraryTab({ products, setProducts }: ProductLibraryTabPr
     setEditingProduct(product);
     setShowEditModal(true);
   }, []);
+
+  const moveProduct = useCallback((product: ProductDoc, direction: -1 | 1) => {
+    const idx = products.findIndex((p) => p._id === product._id);
+    if (idx === -1) return;
+
+    const filteredIdx = filtered.findIndex((p) => p._id === product._id);
+    if (filteredIdx === -1) return;
+
+    const swapFilteredIdx = filteredIdx + direction;
+    if (swapFilteredIdx < 0 || swapFilteredIdx >= filtered.length) return;
+
+    const swapProduct = filtered[swapFilteredIdx];
+    const swapIdx = products.findIndex((p) => p._id === swapProduct._id);
+    if (swapIdx === -1) return;
+
+    const next = [...products];
+    [next[idx], next[swapIdx]] = [next[swapIdx], next[idx]];
+    setProducts(next);
+  }, [products, filtered, setProducts]);
 
   // ── Delete product ─────────────────────────────────────────────────────────
   async function handleDelete(id: string, name: string) {
@@ -199,6 +219,20 @@ export function ProductLibraryTab({ products, setProducts }: ProductLibraryTabPr
             </div>
 
             <div className="hidden group-hover:flex items-center gap-1 shrink-0">
+              <button
+                onClick={() => moveProduct(product, -1)}
+                className="h-7 w-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                title="Move product up/left"
+              >
+                <ChevronUp className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => moveProduct(product, 1)}
+                className="h-7 w-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                title="Move product down/right"
+              >
+                <ChevronDown className="h-4 w-4" />
+              </button>
               <button
                 onClick={() => handleEditClick(product)}
                 className="h-7 w-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"

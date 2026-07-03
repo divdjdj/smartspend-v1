@@ -37,7 +37,7 @@ export async function GET(req: Request) {
     }
 
     const [products, total] = await Promise.all([
-      ProductIcon.find(query).sort({ name: 1 }).skip(skip).limit(limit).lean(),
+      ProductIcon.find(query).sort({ order: 1, name: 1 }).skip(skip).limit(limit).lean(),
       ProductIcon.countDocuments(query),
     ]);
 

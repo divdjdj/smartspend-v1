@@ -22,6 +22,7 @@ export interface IProductIcon extends Document {
   domain?:       string;   // for favicon fallback
   iconUrl?:      string;   // Cloudinary secure_url
   cloudinaryId?: string;   // Cloudinary public_id (for deletion)
+  order?:        number;
   createdAt:     Date;
   updatedAt:     Date;
 }
@@ -43,6 +44,7 @@ const ProductIconSchema = new Schema<IProductIcon, IProductIconModel>(
     domain:        { type: String, trim: true },
     iconUrl:       { type: String, trim: true },
     cloudinaryId:  { type: String, trim: true },
+    order:         { type: Number, default: 0 },
   },
   {
     timestamps: true,

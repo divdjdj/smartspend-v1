@@ -484,23 +484,23 @@ function ToolTile({
 }) {
   return (
     <div
-      className="group flex flex-col items-center gap-3 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md duration-200 relative"
+      className="group flex flex-col items-center gap-2.5 sm:gap-3 rounded-lg border border-border bg-card p-3 sm:p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md duration-200 relative"
     >
  
-      <div className="flex h-20 w-20 items-center justify-center rounded-lg p-3 bg-secondary/40">
+      <div className="flex h-14 w-14 sm:h-20 sm:w-20 items-center justify-center rounded-lg p-2 sm:p-3 bg-secondary/40">
         <AllSubscriptionsLogo tool={tool} className="h-full w-full" />
       </div>
-      <div className="text-center text-sm font-semibold text-foreground min-w-0 w-full line-clamp-2 break-words leading-tight" title={tool.name}>
+      <div className="text-center text-xs sm:text-sm font-semibold text-foreground min-w-0 w-full truncate" title={tool.name}>
         {tool.name}
       </div>
       <a
         href={`https://wa.me/${whatsappNumber || '918770066995'}?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
         target="_blank"
         rel="noreferrer"
-        className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-2.5 py-1.5 text-[10px] font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent"
+        className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-2 py-1 sm:px-2.5 sm:py-1.5 text-[8.5px] min-[375px]:text-[9px] sm:text-[10px] font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent"
       >
         Get subscription details
-        <ArrowRight className="h-3 w-3" />
+        <ArrowRight className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0" />
       </a>
     </div>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronUp, ChevronDown, Plus, X, Search, Trash2 } from 'lucide-react';
+import { ChevronUp, ChevronDown, Plus, X, Search, Trash2, Pencil } from 'lucide-react';
 import Image from 'next/image';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -18,9 +18,11 @@ interface ServicesCategoryEditorProps {
   allProducts: ProductDoc[];
   onChange:    (cat: ServiceCategory) => void;
   onDelete:    () => void;
+  onEditProduct: (product: ProductDoc) => void;
+  onDeleteProduct: (id: string, name: string) => void;
 }
 
-function ServicesCategoryEditor({ catIdx, category, allProducts, onChange, onDelete }: ServicesCategoryEditorProps) {
+function ServicesCategoryEditor({ catIdx, category, allProducts, onChange, onDelete, onEditProduct, onDeleteProduct }: ServicesCategoryEditorProps) {
   const [search, setSearch] = useState('');
   const [open,   setOpen]   = useState(false);
   const [editTitle, setEditTitle] = useState(false);
@@ -98,13 +100,19 @@ function ServicesCategoryEditor({ catIdx, category, allProducts, onChange, onDel
             <span className="flex-1 text-sm font-medium truncate">{tool.name}</span>
             <span className="text-xs text-muted-foreground shrink-0">{tool.category}</span>
             <div className="flex gap-0.5 shrink-0">
-              <button onClick={() => move(idx, -1)} disabled={idx === 0} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30">
+              <button onClick={() => move(idx, -1)} disabled={idx === 0} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30" title="Move Up">
                 <ChevronUp className="h-3.5 w-3.5" />
               </button>
-              <button onClick={() => move(idx, 1)} disabled={idx === category.tools.length - 1} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30">
+              <button onClick={() => move(idx, 1)} disabled={idx === category.tools.length - 1} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted disabled:opacity-30" title="Move Down">
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
-              <button onClick={() => remove(idx)} className="h-6 w-6 flex items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive">
+              <button onClick={() => onEditProduct(tool)} className="h-6 w-6 flex items-center justify-center rounded hover:bg-primary/10 hover:text-primary" title="Edit Product Details">
+                <Pencil className="h-3.5 w-3.5" />
+              </button>
+              <button onClick={() => onDeleteProduct(tool._id, tool.name)} className="h-6 w-6 flex items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive" title="Delete Product completely">
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
+              <button onClick={() => remove(idx)} className="h-6 w-6 flex items-center justify-center rounded hover:bg-muted hover:text-foreground border border-transparent hover:border-border" title="Remove from Category">
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -151,9 +159,11 @@ interface ServicesTabProps {
   categories:  ServiceCategory[];
   allProducts: ProductDoc[];
   onChange:    (categories: ServiceCategory[]) => void;
+  onEditProduct: (product: ProductDoc) => void;
+  onDeleteProduct: (id: string, name: string) => void;
 }
 
-export function ServicesTab({ categories, allProducts, onChange }: ServicesTabProps) {
+export function ServicesTab({ categories, allProducts, onChange, onEditProduct, onDeleteProduct }: ServicesTabProps) {
   const [newTitle, setNewTitle] = useState('');
 
   const addCategory = () => {
@@ -188,6 +198,8 @@ export function ServicesTab({ categories, allProducts, onChange }: ServicesTabPr
           allProducts={allProducts}
           onChange={(c) => updateCategory(idx, c)}
           onDelete={() => deleteCategory(idx)}
+          onEditProduct={onEditProduct}
+          onDeleteProduct={onDeleteProduct}
         />
       ))}
 

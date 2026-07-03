@@ -6,7 +6,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import connectDB from '@/lib/mongodb';
 import HomepageConfig from '@/features/shared/model/homepage-config';
 import { getHomepageData } from '@/lib/homepage-data';
-import { IProductIcon } from '@/features/shared/model/product-icon';
+import ProductIcon, { IProductIcon } from '@/features/shared/model/product-icon';
 import { ResolvedProduct } from '@/data/icon-registry';
 import { revalidatePath } from 'next/cache';
 
@@ -123,7 +123,19 @@ export async function PUT(req: Request) {
       return NextResponse.json({ success: true, data: responseData });
     }
 
-    const { orbitInner, orbitOuter, marqueeItems, services } = body;
+    const { orbitInner, orbitOuter, marqueeItems, services, productsOrder } = body;
+
+    if (Array.isArray(productsOrder)) {
+      const bulkOps = productsOrder.map((id, index) => ({
+        updateOne: {
+          filter: { _id: id },
+          update: { $set: { order: index } },
+        },
+      }));
+      if (bulkOps.length > 0) {
+        await ProductIcon.bulkWrite(bulkOps);
+      }
+    }
 
     const config = await HomepageConfig.findOneAndUpdate(
       {},

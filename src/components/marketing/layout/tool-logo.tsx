@@ -87,15 +87,20 @@ export function ToolLogo({
   // ONE stable source per tool.
   // Priority: explicit override logo → explicit local logo → simpleicons (slug) → branded favicon (domain).
   let primary: string | undefined = undefined;
-  const override = LOGO_OVERRIDES[tool.name];
-  if (override) {
-    primary = typeof override === "object" && override !== null && "src" in override ? (override as { src: string }).src : (override as string);
-  } else if (tool.logo) {
-    primary = typeof tool.logo === "object" && tool.logo !== null && "src" in tool.logo ? tool.logo.src : tool.logo;
-  } else if (tool.slug) {
-    primary = logoUrl(tool);
-  } else if (tool.domain) {
-    primary = `https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`;
+  const iconUrl = (tool as Record<string, unknown>).iconUrl as string | undefined;
+  if (iconUrl) {
+    primary = iconUrl;
+  } else {
+    const override = LOGO_OVERRIDES[tool.name];
+    if (override) {
+      primary = typeof override === "object" && override !== null && "src" in override ? (override as { src: string }).src : (override as string);
+    } else if (tool.logo) {
+      primary = typeof tool.logo === "object" && tool.logo !== null && "src" in tool.logo ? tool.logo.src : tool.logo;
+    } else if (tool.slug) {
+      primary = logoUrl(tool);
+    } else if (tool.domain) {
+      primary = `https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`;
+    }
   }
 
   const [failed, setFailed] = useState(false);
