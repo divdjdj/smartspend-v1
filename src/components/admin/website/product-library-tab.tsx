@@ -1,13 +1,14 @@
 'use client';
 
 import { useState, useRef, useCallback } from 'react';
-import { Plus, Trash2, Search, Loader2, UploadCloud } from 'lucide-react';
+import { Plus, Trash2, Search, Loader2, UploadCloud, Pencil } from 'lucide-react';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { IconUploadCell } from './icon-upload-cell';
 import { AddProductModal } from './add-product-modal';
+import { EditProductModal } from './edit-product-modal';
 
 export interface ProductDoc {
   _id:          string;
@@ -21,7 +22,8 @@ export interface ProductDoc {
 }
 
 interface ProductLibraryTabProps {
-  initialProducts: ProductDoc[];
+  products: ProductDoc[];
+  setProducts: React.Dispatch<React.SetStateAction<ProductDoc[]>>;
 }
 
 const CATEGORIES = [
@@ -29,13 +31,14 @@ const CATEGORIES = [
   'Marketing', 'Credits', 'Product/Marketing', 'Business/Operations', 'OTT',
 ];
 
-export function ProductLibraryTab({ initialProducts }: ProductLibraryTabProps) {
-  const [products,     setProducts]     = useState<ProductDoc[]>(initialProducts);
+export function ProductLibraryTab({ products, setProducts }: ProductLibraryTabProps) {
   const [search,       setSearch]       = useState('');
   const [category,     setCategory]     = useState('All');
   const [showAddModal, setShowAddModal] = useState(false);
   const [bulkUploading, setBulkUploading] = useState(false);
   const [deleting,     setDeleting]     = useState<string | null>(null);
+  const [editingProduct, setEditingProduct] = useState<ProductDoc | null>(null);
+  const [showEditModal,  setShowEditModal]  = useState(false);
   const bulkInputRef                   = useRef<HTMLInputElement>(null);
 
   // ── Derived filtered list ──────────────────────────────────────────────────
@@ -57,6 +60,16 @@ export function ProductLibraryTab({ initialProducts }: ProductLibraryTabProps) {
   // ── Add product ────────────────────────────────────────────────────────────
   const handleCreated = useCallback((product: Record<string, unknown>) => {
     setProducts((prev) => [...prev, product as unknown as ProductDoc]);
+  }, [setProducts]);
+
+  // ── Edit product ───────────────────────────────────────────────────────────
+  const handleUpdated = useCallback((updated: ProductDoc) => {
+    setProducts((prev) => prev.map((p) => p._id === updated._id ? updated : p));
+  }, [setProducts]);
+
+  const handleEditClick = useCallback((product: ProductDoc) => {
+    setEditingProduct(product);
+    setShowEditModal(true);
   }, []);
 
   // ── Delete product ─────────────────────────────────────────────────────────
@@ -185,15 +198,25 @@ export function ProductLibraryTab({ initialProducts }: ProductLibraryTabProps) {
               </Badge>
             </div>
 
-            <button
-              onClick={() => handleDelete(product._id, product.name)}
-              disabled={deleting === product._id}
-              className="hidden group-hover:flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-            >
-              {deleting === product._id
-                ? <Loader2 className="h-4 w-4 animate-spin" />
-                : <Trash2 className="h-4 w-4" />}
-            </button>
+            <div className="hidden group-hover:flex items-center gap-1 shrink-0">
+              <button
+                onClick={() => handleEditClick(product)}
+                className="h-7 w-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                title="Edit product details"
+              >
+                <Pencil className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => handleDelete(product._id, product.name)}
+                disabled={deleting === product._id}
+                className="h-7 w-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                title="Delete product"
+              >
+                {deleting === product._id
+                  ? <Loader2 className="h-4 w-4 animate-spin" />
+                  : <Trash2 className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
         ))}
       </div>
@@ -211,6 +234,16 @@ export function ProductLibraryTab({ initialProducts }: ProductLibraryTabProps) {
       <input ref={bulkInputRef} type="file" multiple accept="image/*" className="hidden" onChange={handleBulkUpload} />
 
       <AddProductModal open={showAddModal} onClose={() => setShowAddModal(false)} onCreated={handleCreated} />
+
+      <EditProductModal
+        product={editingProduct}
+        open={showEditModal}
+        onClose={() => {
+          setShowEditModal(false);
+          setEditingProduct(null);
+        }}
+        onUpdated={handleUpdated}
+      />
     </div>
   );
 }

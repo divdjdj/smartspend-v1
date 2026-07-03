@@ -6,6 +6,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import connectDB from '@/lib/mongodb';
 import ProductIcon from '@/features/shared/model/product-icon';
 import { deleteIcon, uploadIcon, buildPublicId } from '@/lib/cloudinary';
+import { revalidatePath } from 'next/cache';
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -36,6 +37,10 @@ export async function PATCH(req: Request, { params }: Params) {
       product.iconUrl = undefined;
       product.cloudinaryId = undefined;
       await product.save();
+
+      revalidatePath('/');
+      revalidatePath('/tools');
+
       return NextResponse.json({ success: true, product });
     }
 
@@ -51,6 +56,9 @@ export async function PATCH(req: Request, { params }: Params) {
       { $set: update },
       { new: true, runValidators: true },
     ).lean();
+
+    revalidatePath('/');
+    revalidatePath('/tools');
 
     return NextResponse.json({ success: true, product: updatedProduct });
   } catch (err) {
@@ -82,6 +90,9 @@ export async function DELETE(_req: Request, { params }: Params) {
     }
 
     await ProductIcon.findByIdAndDelete(id);
+
+    revalidatePath('/');
+    revalidatePath('/tools');
 
     return NextResponse.json({ success: true, message: 'Product deleted.' });
   } catch (err) {
@@ -132,6 +143,9 @@ export async function POST(req: Request, { params }: Params) {
     product.iconUrl      = secure_url;
     product.cloudinaryId = public_id;
     await product.save();
+
+    revalidatePath('/');
+    revalidatePath('/tools');
 
     return NextResponse.json({ success: true, iconUrl: secure_url, cloudinaryId: public_id });
   } catch (err) {

@@ -8,6 +8,7 @@ import HomepageConfig from '@/features/shared/model/homepage-config';
 import { getHomepageData } from '@/lib/homepage-data';
 import { IProductIcon } from '@/features/shared/model/product-icon';
 import { ResolvedProduct } from '@/data/icon-registry';
+import { revalidatePath } from 'next/cache';
 
 // ─── GET /api/admin/homepage/config ───────────────────────────────────────────
 // Returns the full populated homepage config.
@@ -116,6 +117,9 @@ export async function PUT(req: Request) {
         }),
       };
 
+      revalidatePath('/');
+      revalidatePath('/tools');
+
       return NextResponse.json({ success: true, data: responseData });
     }
 
@@ -136,6 +140,9 @@ export async function PUT(req: Request) {
       },
       { upsert: true, new: true, runValidators: true },
     );
+
+    revalidatePath('/');
+    revalidatePath('/tools');
 
     return NextResponse.json({ success: true, config });
   } catch (err) {

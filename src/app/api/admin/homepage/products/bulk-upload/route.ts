@@ -6,6 +6,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import connectDB from '@/lib/mongodb';
 import ProductIcon from '@/features/shared/model/product-icon';
 import { uploadIcon, deleteIcon, buildPublicId } from '@/lib/cloudinary';
+import { revalidatePath } from 'next/cache';
 
 const BATCH_SIZE = 5; // parallel Cloudinary uploads per batch
 
@@ -81,6 +82,9 @@ export async function POST(req: Request) {
     const uploaded = results.filter((r) => r.status === 'uploaded').length;
     const skipped  = results.filter((r) => r.status === 'skipped').length;
     const errors   = results.filter((r) => r.status === 'error').length;
+
+    revalidatePath('/');
+    revalidatePath('/tools');
 
     return NextResponse.json({
       success: true,

@@ -29,8 +29,8 @@ export function WebsiteManager({
   services:    initialServices,
   marketingConfig,
 }: WebsiteManagerProps) {
-  // Product library (Products tab manages this locally)
-  const [products] = useState<ProductDoc[]>(initialProducts);
+  // Product library
+  const [products, setProducts] = useState<ProductDoc[]>(initialProducts);
 
   // Section state
   const [orbitInner,   setOrbitInner]   = useState<ProductDoc[]>(initialOrbitInner);
@@ -124,19 +124,21 @@ export function WebsiteManager({
               </p>
             </div>
 
-            {isHomepageTab && activeTab !== 'products' && (
+            {isHomepageTab && (
               <div className="flex gap-2 shrink-0">
-                <Button variant="outline" onClick={resetHomepageLayout} disabled={resetting || saving}>
-                  {resetting
-                    ? <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    : <RotateCw className="h-4 w-4 mr-2" />}
-                  Reset Layout
-                </Button>
+                {activeTab !== 'products' && (
+                  <Button variant="outline" onClick={resetHomepageLayout} disabled={resetting || saving}>
+                    {resetting
+                      ? <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      : <RotateCw className="h-4 w-4 mr-2" />}
+                    Reset Layout
+                  </Button>
+                )}
                 <Button onClick={saveHomepageConfig} disabled={saving || resetting}>
                   {saving
                     ? <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                     : <Save className="h-4 w-4 mr-2" />}
-                  Save Homepage Layout
+                  {activeTab === 'products' ? 'Publish Product Changes' : 'Save Homepage Layout'}
                 </Button>
               </div>
             )}
@@ -170,7 +172,7 @@ export function WebsiteManager({
               </div>
 
               <TabsContent value="products">
-                <ProductLibraryTab initialProducts={products} />
+                <ProductLibraryTab products={products} setProducts={setProducts} />
               </TabsContent>
 
               <TabsContent value="orbit">

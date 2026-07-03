@@ -6,6 +6,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import connectDB from '@/lib/mongodb';
 import ProductIcon from '@/features/shared/model/product-icon';
 import { seedProductsIfEmpty } from '@/lib/homepage-data';
+import { revalidatePath } from 'next/cache';
 
 // ─── GET /api/admin/homepage/products ─────────────────────────────────────────
 // Returns paginated list of products with optional search + category filter.
@@ -77,6 +78,9 @@ export async function POST(req: Request) {
       category,
       domain:   domain?.trim() || undefined,
     });
+
+    revalidatePath('/');
+    revalidatePath('/tools');
 
     return NextResponse.json({ success: true, product });
   } catch (err) {
