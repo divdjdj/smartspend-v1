@@ -1,19 +1,15 @@
 "use client";
  
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Send, Loader2, AlertCircle, User, Phone, MessageSquare, ChevronDown, Tag, Check, KeyRound, ExternalLink } from "lucide-react";
-import { ALL_TOOLS } from "@/data/tools";
-import { ToolLogo } from "@/components/marketing/layout/tool-logo";
+import Image from "next/image";
 import { toast } from "sonner";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
  
-// Deduplicate tool names and filter out invalid values
-const uniqueTools = Array.from(
-  new Map(ALL_TOOLS.filter(t => t.name).map(t => [t.name, t])).values()
-);
- 
 const CATEGORY_LABELS: Record<string, string> = {
+  Professional: "Professional Tools",
+  AI: "AI Assistants",
   Developer: "Developer Tools",
   Creative: "Design & Creative Tools",
   "Product/Marketing": "Product, Marketing & Growth",
@@ -21,8 +17,10 @@ const CATEGORY_LABELS: Record<string, string> = {
   OTT: "OTT Platforms",
   Credits: "Platform Credits",
 };
-
+ 
 const CATEGORY_ORDER = [
+  "Professional Tools",
+  "AI Assistants",
   "Developer Tools",
   "Design & Creative Tools",
   "Product, Marketing & Growth",
@@ -30,26 +28,6 @@ const CATEGORY_ORDER = [
   "OTT Platforms",
   "Platform Credits",
 ];
- 
-// Group tools by categories
-const rawGrouped = uniqueTools.reduce((acc, tool) => {
-  const label = CATEGORY_LABELS[tool.category] || "Other Tools";
-  if (!acc[label]) acc[label] = [];
-  acc[label].push(tool);
-  return acc;
-}, {} as Record<string, typeof uniqueTools>);
- 
-// Sort tools within each category group
-Object.keys(rawGrouped).forEach(cat => {
-  rawGrouped[cat].sort((a, b) => a.name.localeCompare(b.name));
-});
-
-// Sort categories by the defined order
-const groupedTools = Object.entries(rawGrouped).sort((a, b) => {
-  const idxA = CATEGORY_ORDER.indexOf(a[0]);
-  const idxB = CATEGORY_ORDER.indexOf(b[0]);
-  return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
-});
  
 // Robust phone validator that returns validation status, clean form for WhatsApp link, and visual display formatting
 function cleanAndValidatePhone(phone: string) {
@@ -122,6 +100,43 @@ export function InquiryForm({ onSuccess }: InquiryFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loginCredentials, setLoginCredentials] = useState<{username: string, email: string, password: string} | null>(null);
+ 
+  const [dbProducts, setDbProducts] = useState<any[]>([]);
+ 
+  useEffect(() => {
+    fetch('/api/public/products')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && Array.isArray(data.products)) {
+          setDbProducts(data.products);
+        }
+      })
+      .catch(err => console.error("Failed to fetch products for enquiry form:", err));
+  }, []);
+ 
+  const groupedTools = useMemo(() => {
+    // Deduplicate tool names
+    const seen = new Set<string>();
+    const uniqueTools = dbProducts.filter((t) => {
+      if (!t.name || seen.has(t.name)) return false;
+      seen.add(t.name);
+      return true;
+    });
+ 
+    const rawGrouped = uniqueTools.reduce((acc, tool) => {
+      const label = CATEGORY_LABELS[tool.category] || "Other Tools";
+      if (!acc[label]) acc[label] = [];
+      acc[label].push(tool);
+      return acc;
+    }, {} as Record<string, any[]>);
+ 
+    // Sort categories by the defined order
+    return Object.entries(rawGrouped).sort((a, b) => {
+      const idxA = CATEGORY_ORDER.indexOf(a[0]);
+      const idxB = CATEGORY_ORDER.indexOf(b[0]);
+      return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+    });
+  }, [dbProducts]);
  
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -381,12 +396,12 @@ export function InquiryForm({ onSuccess }: InquiryFormProps) {
               <span>Interested in All Subscriptions</span>
             </label>
             
-            {groupedTools.map(([category, tools]) => (
+            {groupedTools.map(([category, tools]: [string, any]) => (
               <div key={category} className="space-y-1 mt-2">
                 <div className="text-[10px] uppercase font-bold text-muted-foreground/60 px-2 py-0.5 tracking-wider">
                   {category}
                 </div>
-                {tools.map(tool => {
+                {tools.map((tool: any) => {
                   const checked = selectedSubs.includes(tool.name);
                   const isDisabled = selectedSubs.includes("Interested in All Subscriptions");
                   return (
@@ -403,7 +418,31 @@ export function InquiryForm({ onSuccess }: InquiryFormProps) {
                         onChange={() => handleToolToggle(tool.name)}
                         className="h-3.5 w-3.5 rounded border-border text-primary focus:ring-primary cursor-pointer"
                       />
-                      <ToolLogo tool={tool} className="h-5 w-5" />
+                      <div className="h-5 w-5 rounded bg-card flex items-center justify-center border border-border/10 overflow-hidden flex-shrink-0">
+                        {tool.iconUrl ? (
+                          <Image
+                            unoptimized
+                            width={20}
+                            height={20}
+                            src={tool.iconUrl}
+                            alt={tool.name}
+                            className="h-full w-full object-contain p-0.5"
+                          />
+                        ) : (
+                          <div
+                            className="grid h-full w-full place-items-center rounded bg-primary font-display text-[6px] font-extrabold uppercase text-white"
+                            style={{ backgroundColor: `#${tool.color || "0A66C2"}` }}
+                          >
+                            {tool.name
+                              .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
+                              .trim()
+                              .split(/\s+/)
+                              .map((w: string) => w[0])
+                              .join("")
+                              .slice(0, 2)}
+                          </div>
+                        )}
+                      </div>
                       <span className="text-foreground/90 font-medium">{tool.name}</span>
                     </label>
                   );

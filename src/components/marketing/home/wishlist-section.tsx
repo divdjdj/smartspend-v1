@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Check, Plus, Search, Send, Sparkles, X, Loader2, MessageSquare } from "lucide-react";
-import { ALL_TOOLS } from "@/data/tools";
-import { ToolLogo } from "@/components/marketing/layout/tool-logo";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { WhatsAppIcon } from "@/components/marketing/layout/site-chrome";
@@ -11,6 +10,8 @@ import { WhatsAppIcon } from "@/components/marketing/layout/site-chrome";
 const WA_NUMBER = "918770066995";
 
 const CATEGORY_LABELS: Record<string, string> = {
+  Professional: "Professional Tools",
+  AI: "AI Assistants",
   Developer: "Developer Tools",
   Creative: "Design & Creative Tools",
   "Product/Marketing": "Product, Marketing & Growth",
@@ -20,6 +21,8 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const CATEGORY_ORDER = [
+  "Professional Tools",
+  "AI Assistants",
   "Developer Tools",
   "Design & Creative Tools",
   "Product, Marketing & Growth",
@@ -75,14 +78,27 @@ export function WishlistSection({ communityConfig }: WishlistSectionProps) {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const [dbProducts, setDbProducts] = useState<any[]>([]);
+ 
+  useEffect(() => {
+    fetch('/api/public/products')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && Array.isArray(data.products)) {
+          setDbProducts(data.products);
+        }
+      })
+      .catch(err => console.error("Failed to fetch products for wishlist:", err));
+  }, []);
+ 
   const uniqueTools = useMemo(() => {
     const seen = new Set<string>();
-    return ALL_TOOLS.filter((t) => {
+    return dbProducts.filter((t) => {
       if (seen.has(t.name)) return false;
       seen.add(t.name);
       return true;
     });
-  }, []);
+  }, [dbProducts]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -327,13 +343,13 @@ export function WishlistSection({ communityConfig }: WishlistSectionProps) {
                           />
                         </div>
                         <div className="mt-4 max-h-60 overflow-y-auto pr-1 space-y-4">
-                          {groupedFiltered.map(([category, tools]) => (
+                          {groupedFiltered.map(([category, tools]: [string, any]) => (
                             <div key={category} className="space-y-1.5">
                               <div className="text-[10px] uppercase font-bold text-muted-foreground/60 px-1.5 py-0.5 tracking-wider">
                                 {category}
                               </div>
                               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                                {tools.map((t) => {
+                                {tools.map((t: any) => {
                                   const active = picked.includes(t.name);
                                   return (
                                     <Button
@@ -346,8 +362,30 @@ export function WishlistSection({ communityConfig }: WishlistSectionProps) {
                                           : "border-border/40 bg-card text-foreground hover:bg-accent/15 hover:border-border/80"
                                       }`}
                                     >
-                                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-secondary/80 p-1">
-                                        <ToolLogo tool={t} className="h-full w-full" />
+                                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-card border border-border/10 overflow-hidden">
+                                        {t.iconUrl ? (
+                                          <Image
+                                            unoptimized
+                                            width={24}
+                                            height={24}
+                                            src={t.iconUrl}
+                                            alt={t.name}
+                                            className="h-full w-full object-contain p-0.5"
+                                          />
+                                        ) : (
+                                          <div
+                                            className="grid h-full w-full place-items-center rounded bg-primary font-display text-[6px] font-extrabold uppercase text-white"
+                                            style={{ backgroundColor: `#${t.color || "0A66C2"}` }}
+                                          >
+                                            {t.name
+                                              .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
+                                              .trim()
+                                              .split(/\s+/)
+                                              .map((w: string) => w[0])
+                                              .join("")
+                                              .slice(0, 2)}
+                                          </div>
+                                        )}
                                       </span>
                                       <span className="flex-1 truncate text-foreground">{t.name}</span>
                                       {active && <Check className="h-4 w-4 shrink-0 text-primary animate-in zoom-in-75 duration-200" />}
