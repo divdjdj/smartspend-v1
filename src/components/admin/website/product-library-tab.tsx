@@ -29,7 +29,7 @@ interface ProductLibraryTabProps {
 
 const CATEGORIES = [
   'All', 'Professional', 'AI', 'Developer', 'Creative',
-  'Business/Operations', 'OTT', 'Credits',
+  'Product/Marketing', 'Business/Operations', 'OTT', 'Credits',
 ];
 
 export function ProductLibraryTab({ products, setProducts }: ProductLibraryTabProps) {

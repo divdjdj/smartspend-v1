@@ -23,7 +23,7 @@ import {
 import type { ProductDoc } from './product-library-tab';
 
 const CATEGORIES = [
-  'AI', 'Professional', 'Creative', 'Developer', 'Credits', 'Business/Operations', 'OTT',
+  'Professional', 'AI', 'Developer', 'Creative', 'Product/Marketing', 'Business/Operations', 'OTT', 'Credits',
 ];
 
 interface EditProductModalProps {
