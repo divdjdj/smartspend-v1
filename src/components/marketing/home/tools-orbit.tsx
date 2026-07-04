@@ -25,25 +25,8 @@ function OrbitToolLogo({ tool, className = "h-7 w-7 sm:h-10 sm:w-10" }: { tool: 
     else if (tool.domain) src = `https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`;
   }
 
-  const [failed, setFailed] = useState(false);
-
-  if (!src || failed) {
-    return (
-      <div
-        className={`grid place-items-center rounded-full font-display text-[7px] sm:text-[11px] font-extrabold uppercase tracking-tight text-white ${className}`}
-        style={{ backgroundColor: `#${tool.color ?? "0A66C2"}` }}
-        title={tool.name}
-      >
-        {tool.name
-          .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
-          .trim()
-          .split(/\s+/)
-          .map((w) => w[0])
-          .join("")
-          .slice(0, 2)}
-      </div>
-    );
-  }
+  const [failedDesktop, setFailedDesktop] = useState(false);
+  const [failedMobile, setFailedMobile] = useState(false);
 
   // Adjust scaling for perfect centering and display in Orbit circle container
   let scaleClass = "scale-[1.0]";
@@ -69,15 +52,59 @@ function OrbitToolLogo({ tool, className = "h-7 w-7 sm:h-10 sm:w-10" }: { tool: 
 
   return (
     <div className={`grid place-items-center p-0.5 overflow-hidden ${className}`}>
-      <Image
-        unoptimized
-        width={96}
-        height={96}
-        src={src}
-        alt={tool.name}
-        className={`block h-full w-full object-contain object-center transition-transform ${scaleClass} ${isInverted ? "dark:invert" : ""}`}
-        onError={() => setFailed(true)}
-      />
+      {/* 1. Desktop version: hidden on mobile, visible on desktop */}
+      {src && !failedDesktop ? (
+        <Image
+          unoptimized
+          width={96}
+          height={96}
+          src={src}
+          alt={tool.name}
+          className={`hidden sm:block h-full w-full object-contain object-center transition-transform ${scaleClass} ${isInverted ? "dark:invert" : ""}`}
+          onError={() => setFailedDesktop(true)}
+        />
+      ) : (
+        <div
+          className={`hidden sm:grid place-items-center rounded-full font-display text-[11px] font-extrabold uppercase tracking-tight text-white h-full w-full`}
+          style={{ backgroundColor: `#${tool.color ?? "0A66C2"}` }}
+          title={tool.name}
+        >
+          {tool.name
+            .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
+            .trim()
+            .split(/\s+/)
+            .map((w) => w[0])
+            .join("")
+            .slice(0, 2)}
+        </div>
+      )}
+
+      {/* 2. Mobile version: visible on mobile, hidden on desktop. Strictly 1:1 copy from Admin Panel custom iconUrl/initials */}
+      {tool.iconUrl && !failedMobile ? (
+        <Image
+          unoptimized
+          width={96}
+          height={96}
+          src={tool.iconUrl}
+          alt={tool.name}
+          className="block sm:hidden h-full w-full object-contain object-center"
+          onError={() => setFailedMobile(true)}
+        />
+      ) : (
+        <div
+          className={`block sm:hidden grid place-items-center rounded-full font-display text-[7px] font-extrabold uppercase tracking-tight text-white h-full w-full`}
+          style={{ backgroundColor: `#${tool.color ?? "0A66C2"}` }}
+          title={tool.name}
+        >
+          {tool.name
+            .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
+            .trim()
+            .split(/\s+/)
+            .map((w) => w[0])
+            .join("")
+            .slice(0, 2)}
+        </div>
+      )}
     </div>
   );
 }
