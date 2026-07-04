@@ -206,7 +206,7 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
       </div>
  
       <div className="mt-8 sm:mt-12 space-y-10 sm:space-y-14">
-        {displayCategories.map((cat) => (
+        {displayCategories.filter(cat => cat.tools && cat.tools.length > 0).map((cat) => (
           <div key={cat.title}>
             <div className="mb-6 flex items-center gap-4">
               <h3 className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
