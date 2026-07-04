@@ -3,16 +3,16 @@
 import { useMemo, useState } from "react";
 import { Search, ArrowRight, Sparkles } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/marketing/layout/site-chrome";
-import { LOGOS } from "@/data/logo-map";
 import { Button } from "@/components/ui/button";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import type { IMarketingConfig } from "@/features/shared/model/marketing-config";
 import type { ProductDoc } from "@/components/admin/website/product-library-tab";
 
-const CATEGORIES = ["All", "Professional", "AI", "Developer", "Creative", "Business/Operations", "OTT", "Credits"] as const;
-type Category = (typeof CATEGORIES)[number];
-
-const CATEGORY_LABELS: Record<Category, string> = {
+// ─── Desktop Categories & Labels ──────────────────────────────────────────────
+const DESKTOP_CATEGORIES = ["All", "Professional", "AI", "Developer", "Creative", "Business/Operations", "OTT", "Credits"] as const;
+type DesktopCategory = (typeof DESKTOP_CATEGORIES)[number];
+ 
+const DESKTOP_CATEGORY_LABELS: Record<DesktopCategory, string> = {
   All: "All",
   Professional: "Professional Tools",
   AI: "AI Assistants",
@@ -23,6 +23,32 @@ const CATEGORY_LABELS: Record<Category, string> = {
   Credits: "Platform Credits",
 };
 
+// ─── Mobile Categories & Labels (mirrors Admin Panel) ────────────────────────
+const MOBILE_CATEGORIES = [
+  "All",
+  "Professional",
+  "AI",
+  "Developer",
+  "Creative",
+  "Product/Marketing",
+  "Business/Operations",
+  "OTT",
+  "Credits",
+] as const;
+type MobileCategory = (typeof MOBILE_CATEGORIES)[number];
+ 
+const MOBILE_CATEGORY_LABELS: Record<MobileCategory, string> = {
+  All: "All",
+  Professional: "Professional Tools",
+  AI: "AI Assistants",
+  Developer: "Developer Tools",
+  Creative: "Design & Creative Tools",
+  "Product/Marketing": "Product, Marketing & Growth",
+  "Business/Operations": "Business & Operations",
+  OTT: "OTT Platforms",
+  Credits: "Platform Credits",
+};
+ 
 interface ToolsPageClientProps {
   products: ProductDoc[];
   config: IMarketingConfig['tools'];
@@ -30,47 +56,69 @@ interface ToolsPageClientProps {
   footer: IMarketingConfig['footer'];
 }
  
-
-
- 
 export function ToolsPageClient({ products, config, contact, footer }: ToolsPageClientProps) {
   const [query, setQuery] = useState("");
-  const [cat, setCat] = useState<Category>("All");
+  const [cat, setCat] = useState<string>("All");
  
-  const filtered = useMemo(() => {
+  // ─── Desktop Memoized Filtering & Grouping ──────────────────────────────────
+  const desktopFiltered = useMemo(() => {
     return products.filter((t) => {
+      const isDesktopCat = DESKTOP_CATEGORIES.includes(t.category as any);
+      if (!isDesktopCat) return false;
       const matchesCat = cat === "All" || t.category === cat;
       const matchesQ = !query || t.name.toLowerCase().includes(query.toLowerCase());
       return matchesCat && matchesQ;
     });
   }, [query, cat, products]);
  
-  const grouped = useMemo(() => {
-    const groups: Record<Category, ProductDoc[]> = {
-      All: [],
-      Professional: [],
-      AI: [],
-      Developer: [],
-      Creative: [],
-      "Business/Operations": [],
-      OTT: [],
-      Credits: [],
-    };
+  const desktopGrouped = useMemo(() => {
+    const groups: Record<string, ProductDoc[]> = {};
+    DESKTOP_CATEGORIES.forEach((c) => { groups[c] = []; });
  
-    filtered.forEach((t) => {
+    desktopFiltered.forEach((t) => {
       if (t.category in groups) {
-        groups[t.category as Category].push(t);
+        groups[t.category].push(t);
       }
     });
  
-    const orderedCategories = CATEGORIES.filter((c) => c !== "All");
+    const orderedCategories = DESKTOP_CATEGORIES.filter((c) => c !== "All");
     return orderedCategories
       .map((c) => ({
         category: c,
         tools: groups[c] || [],
       }))
       .filter((g) => g.tools.length > 0);
-  }, [filtered]);
+  }, [desktopFiltered]);
+
+  // ─── Mobile Memoized Filtering & Grouping ───────────────────────────────────
+  const mobileFiltered = useMemo(() => {
+    return products.filter((t) => {
+      const isMobileCat = MOBILE_CATEGORIES.includes(t.category as any);
+      if (!isMobileCat) return false;
+      const matchesCat = cat === "All" || t.category === cat;
+      const matchesQ = !query || t.name.toLowerCase().includes(query.toLowerCase());
+      return matchesCat && matchesQ;
+    });
+  }, [query, cat, products]);
+ 
+  const mobileGrouped = useMemo(() => {
+    const groups: Record<string, ProductDoc[]> = {};
+    MOBILE_CATEGORIES.forEach((c) => { groups[c] = []; });
+ 
+    mobileFiltered.forEach((t) => {
+      if (t.category in groups) {
+        groups[t.category].push(t);
+      }
+    });
+ 
+    const orderedCategories = MOBILE_CATEGORIES.filter((c) => c !== "All");
+    return orderedCategories
+      .map((c) => ({
+        category: c,
+        tools: groups[c] || [],
+      }))
+      .filter((g) => g.tools.length > 0);
+  }, [mobileFiltered]);
  
   return (
     <div className="flex min-h-screen flex-col bg-background relative">
@@ -101,8 +149,9 @@ export function ToolsPageClient({ products, config, contact, footer }: ToolsPage
             </div>
  
             <div className="mt-6">
-              <div className="flex flex-wrap gap-1.5">
-                {CATEGORIES.map((c) => (
+              {/* Desktop Category Filter */}
+              <div className="hidden sm:flex flex-wrap gap-1.5">
+                {DESKTOP_CATEGORIES.map((c) => (
                   <Button
                     key={c}
                     onClick={() => setCat(c)}
@@ -113,7 +162,25 @@ export function ToolsPageClient({ products, config, contact, footer }: ToolsPage
                         : "border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                     }`}
                   >
-                    {CATEGORY_LABELS[c]}
+                    {DESKTOP_CATEGORY_LABELS[c]}
+                  </Button>
+                ))}
+              </div>
+              
+              {/* Mobile Category Filter */}
+              <div className="flex sm:hidden flex-wrap gap-1.5 flex-row">
+                {MOBILE_CATEGORIES.map((c) => (
+                  <Button
+                    key={c}
+                    onClick={() => setCat(c)}
+                    type="button"
+                    className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+                      cat === c
+                        ? "border-transparent bg-primary text-primary-foreground shadow-sm"
+                        : "border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                    }`}
+                  >
+                    {MOBILE_CATEGORY_LABELS[c]}
                   </Button>
                 ))}
               </div>
@@ -121,17 +188,18 @@ export function ToolsPageClient({ products, config, contact, footer }: ToolsPage
           </div>
         </section>
  
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          {filtered.length === 0 ? (
+        {/* Desktop Product Grid */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 hidden sm:block">
+          {desktopFiltered.length === 0 ? (
             <p className="py-20 text-center text-muted-foreground">No subscriptions match your search.</p>
           ) : (
             <div className="space-y-16">
-              {grouped.map(({ category, tools }) => (
+              {desktopGrouped.map(({ category, tools }) => (
                 <div key={category} className="space-y-6">
                   {/* Category Title & Divider */}
                   <div className="flex items-center gap-4">
                     <h3 className="font-display text-base font-bold tracking-tight text-foreground sm:text-lg">
-                      {CATEGORY_LABELS[category]}
+                      {DESKTOP_CATEGORY_LABELS[category as DesktopCategory]}
                     </h3>
                     <div className="h-px flex-1 bg-gradient-to-r from-border via-border/50 to-transparent" />
                   </div>
@@ -140,6 +208,38 @@ export function ToolsPageClient({ products, config, contact, footer }: ToolsPage
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
                     {tools.map((t) => (
                       <ToolTile
+                        key={`${t.name}-${t.category}`}
+                        tool={t}
+                        whatsappNumber={contact.whatsappNumber}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Mobile Product Grid */}
+        <section className="mx-auto max-w-7xl px-4 py-12 block sm:hidden">
+          {mobileFiltered.length === 0 ? (
+            <p className="py-16 text-center text-muted-foreground text-sm">No subscriptions match your search.</p>
+          ) : (
+            <div className="space-y-10">
+              {mobileGrouped.map(({ category, tools }) => (
+                <div key={category} className="space-y-4 px-2">
+                  {/* Category Title & Divider */}
+                  <div className="flex items-center gap-3">
+                    <h3 className="font-display text-xs font-bold tracking-tight text-foreground">
+                      {MOBILE_CATEGORY_LABELS[category as MobileCategory]}
+                    </h3>
+                    <div className="h-px flex-1 bg-gradient-to-r from-border via-border/50 to-transparent" />
+                  </div>
+ 
+                  {/* Mobile Grid (1 column horizontal cards) */}
+                  <div className="grid grid-cols-1 gap-2.5">
+                    {tools.map((t) => (
+                      <MobileToolTile
                         key={`${t.name}-${t.category}`}
                         tool={t}
                         whatsappNumber={contact.whatsappNumber}
@@ -170,15 +270,14 @@ export function ToolsPageClient({ products, config, contact, footer }: ToolsPage
         </section>
       </main>
       <SiteFooter footerConfig={footer} contactConfig={contact} />
- 
-
     </div>
   );
 }
  
+// ─── Desktop Logo Component ─────────────────────────────────────────────────
 function AllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: ProductDoc; className?: string }) {
   const [failed, setFailed] = useState(false);
-
+ 
   if (tool.iconUrl && !failed) {
     return (
       <div className={`grid place-items-center p-0.5 overflow-hidden ${className}`}>
@@ -195,7 +294,7 @@ function AllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: ProductDo
       </div>
     );
   }
-
+ 
   return (
     <div
       className={`grid place-items-center rounded-md font-display text-[10px] font-extrabold uppercase tracking-tight text-white ${className}`}
@@ -213,6 +312,45 @@ function AllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: ProductDo
   );
 }
  
+// ─── Mobile Logo Component (Strictly uses Admin Panel iconUrl) ─────────────
+function MobileAllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: ProductDoc; className?: string }) {
+  const [failed, setFailed] = useState(false);
+ 
+  if (tool.iconUrl && !failed) {
+    return (
+      <div className={`grid place-items-center overflow-hidden ${className}`}>
+        <Image
+          unoptimized
+          width={96}
+          height={96}
+          src={tool.iconUrl}
+          alt={tool.name}
+          loading="lazy"
+          className="block h-full w-full object-contain object-center"
+          onError={() => setFailed(true)}
+        />
+      </div>
+    );
+  }
+ 
+  return (
+    <div
+      className={`grid place-items-center rounded-lg font-display text-[10px] font-extrabold uppercase tracking-tight text-white ${className}`}
+      style={{ backgroundColor: `#${tool.color ?? "0A66C2"}` }}
+      title={tool.name}
+    >
+      {tool.name
+        .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
+        .trim()
+        .split(/\s+/)
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)}
+    </div>
+  );
+}
+ 
+// ─── Desktop Card Component ──────────────────────────────────────────────────
 function ToolTile({
   tool,
   whatsappNumber,
@@ -224,7 +362,6 @@ function ToolTile({
     <div
       className="group flex flex-col items-center gap-1.5 sm:gap-3 rounded-lg border border-border bg-card p-2 sm:p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md duration-200 relative"
     >
- 
       <div className="flex h-11 w-11 sm:h-20 sm:w-20 items-center justify-center rounded-lg p-1.5 sm:p-3 bg-secondary/40">
         <AllSubscriptionsLogo tool={tool} className="h-full w-full" />
       </div>
@@ -239,6 +376,45 @@ function ToolTile({
       >
         Get subscription details
         <ArrowRight className="h-2 w-2 sm:h-3 sm:w-3 shrink-0" />
+      </a>
+    </div>
+  );
+}
+
+// ─── Mobile Card Component (Mirrors Admin Panel layout) ────────────────────
+function MobileToolTile({
+  tool,
+  whatsappNumber,
+}: {
+  tool: ProductDoc;
+  whatsappNumber?: string;
+}) {
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 shadow-sm transition-colors duration-200">
+      {/* Logo Container matching Admin Panel design */}
+      <div className="h-12 w-12 shrink-0 rounded-xl border border-border bg-secondary/20 overflow-hidden flex items-center justify-center p-1">
+        <MobileAllSubscriptionsLogo tool={tool} className="h-full w-full" />
+      </div>
+      
+      {/* Name and Category Badge */}
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-semibold text-foreground truncate">{tool.name}</p>
+        <div className="mt-1">
+          <span className="inline-block rounded-full bg-secondary/80 px-2 py-0.5 text-[9px] font-semibold text-muted-foreground uppercase tracking-wider">
+            {tool.category}
+          </span>
+        </div>
+      </div>
+      
+      {/* CTA Button */}
+      <a
+        href={`https://wa.me/${whatsappNumber || '918770066995'}?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3.5 py-1.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-primary/95"
+      >
+        Get
+        <ArrowRight className="h-3 w-3 shrink-0" />
       </a>
     </div>
   );
