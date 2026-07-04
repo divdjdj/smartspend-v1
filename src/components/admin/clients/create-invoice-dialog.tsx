@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { Loader2, Plus, Trash2, FilePlus, Search } from 'lucide-react';
 import {
@@ -14,7 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PRODUCTS, Product } from '@/data/products';
+import { Product, DEFAULT_PRICES, CATEGORY_DEFAULT_PRICES } from '@/data/products';
 import { ToolLogo } from '@/components/marketing/layout/tool-logo';
 import { Client } from '@/types';
 
@@ -49,6 +49,35 @@ export default function CreateInvoiceDialog({
   // Product Catalog search/category state
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [dbProducts, setDbProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetch('/api/admin/homepage/products?limit=500')
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.success && Array.isArray(data.products)) {
+            const mapped: Product[] = data.products.map((p: any) => {
+              const name = p.name;
+              let defaultPrice = DEFAULT_PRICES[name];
+              if (!defaultPrice) {
+                const matchingKey = Object.keys(DEFAULT_PRICES).find(key => 
+                  name.toLowerCase().includes(key.toLowerCase()) || 
+                  key.toLowerCase().includes(name.toLowerCase())
+                );
+                defaultPrice = matchingKey ? DEFAULT_PRICES[matchingKey] : (CATEGORY_DEFAULT_PRICES[p.category] || 1500);
+              }
+              return {
+                ...p,
+                defaultPrice,
+              };
+            });
+            setDbProducts(mapped);
+          }
+        })
+        .catch((err) => console.error('Failed to fetch products for invoice creation:', err));
+    }
+  }, [isOpen]);
 
   const handleAddItem = () => {
     setItems((prev) => [...prev, { service_name: '', amount: 0, quantity: 1 }]);
@@ -332,7 +361,7 @@ export default function CreateInvoiceDialog({
               <div className="flex justify-between items-center">
                 <h5 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Product Catalog</h5>
                 <span className="text-[10px] text-muted-foreground bg-soft/20 px-2 py-0.5 rounded-full font-mono">
-                  {PRODUCTS.length} items
+                  {dbProducts.length} items
                 </span>
               </div>
               <div className="relative">
@@ -347,7 +376,7 @@ export default function CreateInvoiceDialog({
 
               {/* Category Filter Scrollable Tabs */}
               <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-none whitespace-nowrap">
-                {['All', 'AI', 'Developer', 'Creative', 'Professional', 'Productivity', 'Marketing', 'Credits', 'OTT'].map((cat) => (
+                {['All', 'Professional', 'AI', 'Developer', 'Creative', 'Product/Marketing', 'Business/Operations', 'OTT', 'Credits'].map((cat) => (
                   <button
                     key={cat}
                     type="button"
@@ -366,7 +395,7 @@ export default function CreateInvoiceDialog({
 
             {/* Scrollable list of products */}
             <div className="flex-1 overflow-y-auto pr-1 space-y-1.5 scrollbar-thin">
-              {PRODUCTS.filter((p) => {
+              {dbProducts.filter((p) => {
                 const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                   p.category.toLowerCase().includes(searchQuery.toLowerCase());
                 const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
@@ -377,7 +406,7 @@ export default function CreateInvoiceDialog({
                   <p className="text-xs">No products match &quot;{searchQuery}&quot;</p>
                 </div>
               ) : (
-                PRODUCTS.filter((p) => {
+                dbProducts.filter((p) => {
                   const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                     p.category.toLowerCase().includes(searchQuery.toLowerCase());
                   const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
