@@ -195,11 +195,12 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
   const displayCategoriesMobile = useMemo(() => {
     return displayCategories.map((cat) => {
       let filteredTools = [...cat.tools];
+      const titleUpper = cat.title.toUpperCase();
       
-      if (cat.title === "Professional Tools") {
+      if (titleUpper === "PROFESSIONAL TOOLS") {
         // Remove Rezi - Resume builder / Rezi Resume Builder
         filteredTools = filteredTools.filter(t => !t.name.toLowerCase().includes("rezi"));
-      } else if (cat.title === "Design & Creative Tools") {
+      } else if (titleUpper === "DESIGN & CREATIVE TOOLS") {
         // Add Rezi - Resume builder if not already present
         const hasRezi = filteredTools.some(t => t.name.toLowerCase().includes("rezi"));
         if (!hasRezi) {
@@ -213,7 +214,7 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
             });
           }
         }
-      } else if (cat.title === "Platform Credits") {
+      } else if (titleUpper === "PLATFORM CREDITS") {
         // Remove Apify Credits
         filteredTools = filteredTools.filter(t => !t.name.toLowerCase().includes("apify"));
       }
