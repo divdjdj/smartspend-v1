@@ -251,7 +251,7 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
               <div className="h-px flex-1 bg-gradient-to-r from-border via-border/60 to-transparent" />
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
-              {cat.tools.map((tool) => (
+              {cat.tools.filter(t => !t.name.toLowerCase().includes("gemini")).map((tool) => (
                 <div
                   key={tool.name}
                   className="group flex flex-col items-center gap-2 sm:gap-3 rounded-lg border border-border bg-card p-3 sm:p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md relative"
@@ -289,7 +289,7 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
               <div className="h-px flex-1 bg-gradient-to-r from-border via-border/60 to-transparent" />
             </div>
             <div className="grid grid-cols-2 gap-2.5">
-              {cat.tools.map((tool) => (
+              {cat.tools.filter(t => !t.name.toLowerCase().includes("gemini")).map((tool) => (
                 <div
                   key={tool.name}
                   className="group flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-2.5 shadow-sm relative"
