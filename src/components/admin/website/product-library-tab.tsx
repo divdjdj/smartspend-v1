@@ -212,9 +212,6 @@ export function ProductLibraryTab({ products, setProducts }: ProductLibraryTabPr
 
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-foreground truncate">{product.name}</p>
-              <Badge variant="secondary" className="mt-1 text-[10px] px-1.5 py-0">
-                {product.category}
-              </Badge>
             </div>
 
             <div className="hidden group-hover:flex items-center gap-1 shrink-0">
