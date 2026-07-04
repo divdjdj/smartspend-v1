@@ -192,7 +192,7 @@ export function JoinPageClient({ code, products }: JoinPageClientProps) {
                       </h3>
                       <div className="h-px flex-1 bg-gradient-to-r from-border/80 to-transparent" />
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {tools.map((t) => (
                         <ToolTile key={`${t.name}-${t.category}`} tool={t} />
                       ))}
@@ -210,51 +210,44 @@ export function JoinPageClient({ code, products }: JoinPageClientProps) {
   );
 }
  
-function AllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: ProductDoc; className?: string }) {
-  const [failed, setFailed] = useState(false);
- 
-  if (tool.iconUrl && !failed) {
-    return (
-      <div className={`grid place-items-center p-0.5 overflow-hidden ${className}`}>
-        <Image
-          unoptimized
-          width={64}
-          height={64} 
-          src={tool.iconUrl}
-          alt={tool.name}
-          loading="lazy"
-          className="block h-full w-full object-contain object-center transition-transform"
-          onError={() => setFailed(true)}
-        />
-      </div>
-    );
-  }
- 
-  return (
-    <div
-      className={`grid place-items-center rounded-md font-display text-[10px] font-extrabold uppercase tracking-tight text-white ${className}`}
-      style={{ backgroundColor: `#${tool.color ?? "0A66C2"}` }}
-      title={tool.name}
-    >
-      {tool.name
-        .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
-        .trim()
-        .split(/\s+/)
-        .map((w) => w[0])
-        .join("")
-        .slice(0, 2)}
-    </div>
-  );
-}
- 
 function ToolTile({ tool }: { tool: ProductDoc }) {
   return (
-    <div className="group flex flex-col items-center gap-2 rounded-xl border border-border bg-card/60 p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md duration-200">
-      <div className="flex h-12 w-12 items-center justify-center rounded-lg p-2 bg-secondary/40">
-        <AllSubscriptionsLogo tool={tool} className="h-full w-full" />
+    <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 shadow-sm transition-colors duration-200">
+      {/* Logo Container matching Admin Panel design */}
+      <div className="h-12 w-12 shrink-0 rounded-xl border border-border bg-card shadow-sm overflow-hidden flex items-center justify-center">
+        {tool.iconUrl ? (
+          <Image
+            unoptimized
+            width={48}
+            height={48}
+            src={tool.iconUrl}
+            alt={tool.name}
+            className="h-full w-full object-contain p-1"
+          />
+        ) : (
+          <div
+            className="grid h-full w-full place-items-center rounded-lg font-display text-[10px] font-extrabold uppercase tracking-tight text-white"
+            style={{ backgroundColor: `#${tool.color ?? "0A66C2"}` }}
+          >
+            {tool.name
+              .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
+              .trim()
+              .split(/\s+/)
+              .map((w) => w[0])
+              .join("")
+              .slice(0, 2)}
+          </div>
+        )}
       </div>
-      <div className="text-center text-xs font-semibold text-foreground min-w-0 w-full truncate" title={tool.name}>
-        {tool.name}
+      
+      {/* Name and Category Badge */}
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-semibold text-foreground truncate">{tool.name}</p>
+        <div className="mt-1">
+          <span className="inline-block rounded-full bg-secondary/80 px-2 py-0.5 text-[9px] font-semibold text-muted-foreground uppercase tracking-wider font-sans">
+            {tool.category}
+          </span>
+        </div>
       </div>
     </div>
   );

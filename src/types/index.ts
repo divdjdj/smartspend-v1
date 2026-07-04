@@ -19,6 +19,8 @@ export type Tool = {
   category: Category;
   logo?: StaticImageData; // optional explicit image reference (imported statically or custom component)
   domain?: string; // brand domain for favicon/logo fallback (e.g. "linear.app")
+  iconUrl?: string; // Cloudinary or database-stored logo URL
+  cloudinaryId?: string; // Cloudinary upload asset public ID
 };
 
 export type Testimonial = {

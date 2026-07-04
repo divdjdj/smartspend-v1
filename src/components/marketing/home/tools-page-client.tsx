@@ -318,18 +318,15 @@ function MobileAllSubscriptionsLogo({ tool, className = "h-8 w-8" }: { tool: Pro
  
   if (tool.iconUrl && !failed) {
     return (
-      <div className={`grid place-items-center overflow-hidden ${className}`}>
-        <Image
-          unoptimized
-          width={96}
-          height={96}
-          src={tool.iconUrl}
-          alt={tool.name}
-          loading="lazy"
-          className="block h-full w-full object-contain object-center"
-          onError={() => setFailed(true)}
-        />
-      </div>
+      <Image
+        unoptimized
+        width={48}
+        height={48}
+        src={tool.iconUrl}
+        alt={tool.name}
+        className="h-full w-full object-contain p-1"
+        onError={() => setFailed(true)}
+      />
     );
   }
  
@@ -392,7 +389,7 @@ function MobileToolTile({
   return (
     <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 shadow-sm transition-colors duration-200">
       {/* Logo Container matching Admin Panel design */}
-      <div className="h-12 w-12 shrink-0 rounded-xl border border-border bg-secondary/20 overflow-hidden flex items-center justify-center p-1">
+      <div className="h-12 w-12 shrink-0 rounded-xl border border-border bg-card shadow-sm overflow-hidden flex items-center justify-center">
         <MobileAllSubscriptionsLogo tool={tool} className="h-full w-full" />
       </div>
       

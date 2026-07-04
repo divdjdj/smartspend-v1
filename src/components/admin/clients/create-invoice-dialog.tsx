@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { toast } from 'sonner';
 import { Loader2, Plus, Trash2, FilePlus, Search } from 'lucide-react';
 import {
@@ -419,8 +420,30 @@ export default function CreateInvoiceDialog({
                     className="w-full flex items-center justify-between p-2.5 rounded-xl border border-border/5 bg-soft/5 hover:bg-soft/15 hover:border-brand/20 transition-all text-left group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="h-8 w-8 rounded-lg bg-card flex items-center justify-center p-1 border border-border/10 group-hover:scale-105 transition-transform flex-shrink-0">
-                        <ToolLogo tool={product} className="h-6 w-6" />
+                      <div className="h-8 w-8 rounded-lg bg-card flex items-center justify-center border border-border/10 group-hover:scale-105 transition-transform flex-shrink-0 overflow-hidden">
+                        {product.iconUrl ? (
+                          <Image
+                            unoptimized
+                            width={32}
+                            height={32}
+                            src={product.iconUrl}
+                            alt={product.name}
+                            className="h-full w-full object-contain p-0.5"
+                          />
+                        ) : (
+                          <div
+                            className="grid h-full w-full place-items-center rounded bg-primary font-display text-[8px] font-extrabold uppercase text-white"
+                            style={{ backgroundColor: `#${product.color || "0A66C2"}` }}
+                          >
+                            {product.name
+                              .replace(/\b(Pro|Plus|Premium|Cloud|Credits|Business|Elements|Flow|Labs)\b/gi, "")
+                              .trim()
+                              .split(/\s+/)
+                              .map((w) => w[0])
+                              .join("")
+                              .slice(0, 2)}
+                          </div>
+                        )}
                       </div>
                       <div className="min-w-0">
                         <h6 className="text-[11px] font-semibold text-foreground truncate group-hover:text-brand transition-colors">
