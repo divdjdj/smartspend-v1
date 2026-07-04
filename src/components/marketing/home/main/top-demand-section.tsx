@@ -205,35 +205,36 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
         </p>
       </div>
  
-      <div className="mt-8 sm:mt-12 space-y-10 sm:space-y-14">
+      <div className="mt-8 sm:mt-12 space-y-8 sm:space-y-14">
         {displayCategories.filter(cat => cat.tools && cat.tools.length > 0).map((cat) => (
           <div key={cat.title}>
-            <div className="mb-6 flex items-center gap-4">
+            <div className="mb-4 sm:mb-6 flex items-center gap-4">
               <h3 className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
                 {cat.title}
               </h3>
               <div className="h-px flex-1 bg-gradient-to-r from-border via-border/60 to-transparent" />
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
               {cat.tools.map((tool) => (
                 <div
                   key={tool.name}
-                  className="group flex flex-col items-center gap-2 sm:gap-3 rounded-lg border border-border bg-card p-3 sm:p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md relative"
+                  className="group flex flex-col items-center gap-2 sm:gap-3 rounded-xl border border-border bg-card p-2.5 sm:p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md relative"
                 >
-                  <div className={`flex h-14 w-14 sm:h-24 sm:w-24 items-center justify-center rounded-lg p-2 sm:p-3 ${tool.slug === "github" ? "" : "bg-secondary/40"}`}>
+                  <div className={`flex h-12 w-12 sm:h-24 sm:w-24 items-center justify-center rounded-xl p-1.5 sm:p-3 ${tool.slug === "github" ? "" : "bg-secondary/35 border border-border/10"}`}>
                     <TopDemandToolLogo tool={tool} className="h-full w-full" />
                   </div>
-                  <div className="text-center text-xs sm:text-sm font-semibold text-foreground min-w-0 w-full truncate" title={tool.name}>
+                  <div className="text-center text-[11px] sm:text-sm font-bold text-foreground/90 min-w-0 w-full truncate px-0.5" title={tool.name}>
                     {tool.name}
                   </div>
                   <a
                     href={`https://wa.me/918770066995?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-1.5 py-0.5 sm:px-2.5 sm:py-1.5 text-[8px] min-[375px]:text-[8.5px] sm:text-[10px] font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent text-center"
+                    className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-2.5 py-1 text-[9.5px] min-[375px]:text-[10px] sm:text-[10px] font-bold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent text-center"
                   >
-                    Get subscription details
-                    <ArrowRight className="h-2 w-2 sm:h-3 sm:w-3 shrink-0" />
+                    <span className="hidden sm:inline">Get subscription details</span>
+                    <span className="sm:hidden">Get details</span>
+                    <ArrowRight className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0" />
                   </a>
                 </div>
               ))}
