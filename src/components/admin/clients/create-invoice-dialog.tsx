@@ -449,9 +449,6 @@ export default function CreateInvoiceDialog({
                         <h6 className="text-[11px] font-semibold text-foreground truncate group-hover:text-brand transition-colors">
                           {product.name}
                         </h6>
-                        <span className="text-[9px] text-muted-foreground block">
-                          {product.category}
-                        </span>
                       </div>
                     </div>
                      <div className="flex items-center gap-2 flex-shrink-0">

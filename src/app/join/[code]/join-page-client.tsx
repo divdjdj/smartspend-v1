@@ -240,14 +240,9 @@ function ToolTile({ tool }: { tool: ProductDoc }) {
         )}
       </div>
       
-      {/* Name and Category Badge */}
+      {/* Name */}
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-foreground truncate">{tool.name}</p>
-        <div className="mt-1">
-          <span className="inline-block rounded-full bg-secondary/80 px-2 py-0.5 text-[9px] font-semibold text-muted-foreground uppercase tracking-wider font-sans">
-            {tool.category}
-          </span>
-        </div>
       </div>
     </div>
   );
