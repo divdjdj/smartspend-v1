@@ -28,6 +28,7 @@ const CommunityIcon = ({ className = 'h-5 w-5' }: { className?: string }) => (
   </svg>
 );
 
+import { getWhatsAppUrl } from '@/lib/utils';
 import type { IMarketingConfig } from '@/features/shared/model/marketing-config';
 
 export function FloatingSocials({ contactConfig }: { contactConfig?: IMarketingConfig['contact'] }) {
@@ -44,7 +45,7 @@ export function FloatingSocials({ contactConfig }: { contactConfig?: IMarketingC
   const socials = [
     {
       name: 'WhatsApp Support',
-      url: `https://wa.me/${contactConfig?.whatsappNumber || '918770066995'}?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F`,
+      url: getWhatsAppUrl(contactConfig?.whatsappNumber || '918770066995'),
       icon: <WhatsAppIcon className="w-5 h-5 fill-current" />,
       color: 'hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 text-emerald-400 border-emerald-500/20 bg-emerald-500/5',
     },

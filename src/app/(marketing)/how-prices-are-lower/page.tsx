@@ -2,6 +2,7 @@ import { MessageCircle, Gift, Mail, Rocket, LifeBuoy, Sparkles, Globe, Ticket, C
 import { SiteHeader, SiteFooter } from "@/components/marketing/layout/site-chrome";
 import { Metadata } from "next";
 import { getMarketingConfig } from "@/lib/marketing-data";
+import { getWhatsAppUrl } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -166,7 +167,7 @@ export default async function HowPricesAreLowerPage() {
                   </p>
                 </div>
                 <a
-                  href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent("Hi, I'm looking for a subscription from your website. Could you please help me?")}`}
+                  href={getWhatsAppUrl(contact.whatsappNumber)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/95 transition-all self-start sm:self-center text-center"

@@ -2,6 +2,7 @@
  
 import { useMemo, useState } from "react";
 import { Search, ArrowRight, Sparkles } from "lucide-react";
+import { getWhatsAppUrl } from "@/lib/utils";
 import { SiteHeader, SiteFooter } from "@/components/marketing/layout/site-chrome";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -366,7 +367,7 @@ function ToolTile({
         {tool.name}
       </div>
       <a
-        href={`https://wa.me/${whatsappNumber || '918770066995'}?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
+        href={getWhatsAppUrl(whatsappNumber || '918770066995', tool.name)}
         target="_blank"
         rel="noreferrer"
         className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-1 py-0.5 sm:px-2.5 sm:py-1.5 text-[7.5px] min-[375px]:text-[8px] sm:text-[10px] font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent"
@@ -400,7 +401,7 @@ function MobileToolTile({
       
       {/* CTA Button */}
       <a
-        href={`https://wa.me/${whatsappNumber || '918770066995'}?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
+        href={getWhatsAppUrl(whatsappNumber || '918770066995', tool.name)}
         target="_blank"
         rel="noreferrer"
         className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3.5 py-1.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-primary/95"

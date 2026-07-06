@@ -1,6 +1,7 @@
 "use client";
 
 import { Sparkles, Gift, Mail, Rocket, LifeBuoy, MessageCircle } from "lucide-react";
+import { getWhatsAppUrl } from "@/lib/utils";
 
 export function HowActivationWorksSection() {
   const steps = [
@@ -108,7 +109,7 @@ export function HowActivationWorksSection() {
             </p>
           </div>
           <a
-            href="https://wa.me/918770066995?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F"
+            href={getWhatsAppUrl("918770066995")}
             target="_blank"
             rel="noreferrer"
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/95 transition-colors text-center"

@@ -42,7 +42,10 @@ export function HomePageClient({ homepageData, marketingConfig }: HomePageClient
         <MarqueeSection marqueeItems={homepageData.marqueeItems} />
 
         {/* 1. TOP-DEMAND LOGO GRID */}
-        <TopDemandSection categories={homepageData.services} />
+        <TopDemandSection 
+          categories={homepageData.services} 
+          whatsappNumber={marketingConfig.contact.whatsappNumber} 
+        />
 
         {/* 2. SUBSCRIPTION WISHLIST & WHATSAPP COMMUNITY */}
         <WishlistSection communityConfig={marketingConfig.community} />

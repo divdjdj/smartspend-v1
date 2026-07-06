@@ -4,6 +4,7 @@ import { BadgePercent, Tag, BellRing, Plus, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { TOP_DEMAND_CATEGORIES } from "@/data/tools";
 import { useState, useMemo } from "react";
+import { getWhatsAppUrl } from "@/lib/utils";
 import Image from "next/image";
 import { StaticImageData } from "next/image";
 import { LOGOS } from "@/data/logo-map";
@@ -156,9 +157,10 @@ function TopDemandToolLogo({ tool, className = "h-full w-full" }: { tool: Resolv
 
 interface TopDemandSectionProps {
   categories?: { title: string; tools: ResolvedProduct[] }[];
+  whatsappNumber?: string;
 }
 
-export function TopDemandSection({ categories: propCategories }: TopDemandSectionProps = {}) {
+export function TopDemandSection({ categories: propCategories, whatsappNumber }: TopDemandSectionProps = {}) {
   // Use DB categories if provided, otherwise fall back to static TOP_DEMAND_CATEGORIES
   const displayCategories = (propCategories && propCategories.length > 0)
     ? propCategories
@@ -249,7 +251,7 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
                     {tool.name}
                   </div>
                   <a
-                    href={`https://wa.me/918770066995?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
+                    href={getWhatsAppUrl(whatsappNumber || "918770066995", tool.name)}
                     target="_blank"
                     rel="noreferrer"
                     className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-1.5 py-0.5 sm:px-2.5 sm:py-1.5 text-[8px] min-[375px]:text-[8.5px] sm:text-[10px] font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent text-center"
@@ -287,7 +289,7 @@ export function TopDemandSection({ categories: propCategories }: TopDemandSectio
                     {tool.name}
                   </div>
                   <a
-                    href={`https://wa.me/918770066995?text=${encodeURIComponent(`Hi, I'm looking for the following subscription(s): ${tool.name}. Could you please help me with the details?`)}`}
+                    href={getWhatsAppUrl(whatsappNumber || "918770066995", tool.name)}
                     target="_blank"
                     rel="noreferrer"
                     className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-2.5 py-1 text-[9.5px] min-[375px]:text-[10px] font-bold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent text-center"

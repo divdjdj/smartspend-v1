@@ -151,6 +151,8 @@ export function SiteHeader() {
   );
 }
 
+import { getWhatsAppUrl } from "@/lib/utils";
+
 export function SiteFooter({
   hideFloatingSocials = false,
   footerConfig,
@@ -195,7 +197,7 @@ export function SiteFooter({
               </p>
               <div className="flex items-center gap-3 pt-1">
                 <a
-                  href={`https://wa.me/${whatsapp}?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F`}
+                  href={getWhatsAppUrl(whatsapp)}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Chat on WhatsApp"

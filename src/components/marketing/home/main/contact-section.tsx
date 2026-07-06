@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Phone, Mail, Clock, MessageCircle, Loader2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getWhatsAppUrl } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import type { IMarketingConfig } from "@/features/shared/model/marketing-config";
@@ -97,7 +98,7 @@ export function ContactSection({ contactConfig }: { contactConfig?: IMarketingCo
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-8 h-12 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 transition-all duration-300 cursor-pointer"
           >
             <a
-              href={`https://wa.me/${contactConfig?.whatsappNumber || "918770066995"}?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F`}
+              href={getWhatsAppUrl(contactConfig?.whatsappNumber || "918770066995")}
               target="_blank"
               rel="noreferrer"
             >

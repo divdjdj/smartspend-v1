@@ -19,6 +19,8 @@ interface HeroSectionProps {
   orbitOuter?: ResolvedProduct[];
 }
 
+import { getWhatsAppUrl } from "@/lib/utils";
+
 export function HeroSection({ orbitInner, orbitOuter }: HeroSectionProps = {}) {
   return (
     <section className="relative overflow-hidden bg-background py-16 sm:py-20 lg:py-28">
@@ -59,7 +61,7 @@ export function HeroSection({ orbitInner, orbitOuter }: HeroSectionProps = {}) {
             </Button>
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto rounded-full border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 transition-all duration-300">
               <a
-                href="https://wa.me/918770066995?text=Hi%2C%20I%27m%20looking%20for%20a%20subscription%20from%20your%20website.%20Could%20you%20please%20help%20me%3F"
+                href={getWhatsAppUrl("918770066995")}
                 target="_blank"
                 rel="noreferrer"
               >

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { WhatsAppIcon } from "@/components/marketing/layout/site-chrome";
+import { getWhatsAppUrl } from "@/lib/utils";
 
 const WA_NUMBER = "918770066995";
 
@@ -191,18 +192,12 @@ export function WishlistSection({ communityConfig }: WishlistSectionProps) {
 
 
   const handleWhatsAppShare = () => {
-    const lines = [
-      `Hi, I'd like to share my subscription wishlist.`,
-      ``,
-      `Name: ${name.trim()}`,
-      `Phone: ${phone.trim()}`,
-      picked.length ? `From your list: ${picked.join(", ")}` : null,
-      other.trim() ? `Others I use: ${other.trim()}` : null,
-      ``,
-      `Please let me know if you can get any of these at a discount.`,
-    ].filter(Boolean) as string[];
+    const allSubs = [...picked];
+    if (other.trim()) {
+      allSubs.push(other.trim());
+    }
 
-    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const url = getWhatsAppUrl(WA_NUMBER, allSubs);
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
