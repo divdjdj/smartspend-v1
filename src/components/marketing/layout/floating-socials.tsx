@@ -63,7 +63,7 @@ export function FloatingSocials({ contactConfig }: { contactConfig?: IMarketingC
     },
     {
       name: 'Email Support',
-      url: `mailto:${contactConfig?.supportEmail || 'support@spendsmartsubscriptions.in'}`,
+      url: `mailto:${contactConfig?.supportEmail || 'contact@spendsmartsubscriptions.in'}`,
       icon: <SupportEmailIcon className="w-5 h-5" />,
       color: 'hover:bg-sky-600 hover:text-white dark:hover:bg-sky-600 text-sky-400 border-sky-500/20 bg-sky-500/5',
     },

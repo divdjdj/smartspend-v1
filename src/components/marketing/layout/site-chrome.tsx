@@ -166,7 +166,7 @@ export function SiteFooter({
   const brandDesc = footerConfig?.brandDesc || "Helping professionals, creators, and businesses access 80+ professional and AI subscriptions at 50%+ lower prices through a seamless gift voucher activation process across India.";
   const copyright = footerConfig?.copyright || `© ${new Date().getFullYear()} SpendSmart Subscriptions. All rights reserved.`;
   const whatsapp = contactConfig?.whatsappNumber || "918770066995";
-  const email = contactConfig?.supportEmail || "support@spendsmartsubscriptions.in";
+  const email = contactConfig?.supportEmail || "contact@spendsmartsubscriptions.in";
   const phone = contactConfig?.phoneNumber || "918770066995";
   const officeHours = contactConfig?.officeHours || "Mon–Sat, 10 AM – 8 PM IST";
 

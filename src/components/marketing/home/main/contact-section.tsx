@@ -25,8 +25,8 @@ export function ContactSection({ contactConfig }: { contactConfig?: IMarketingCo
     {
       icon: Mail,
       label: "Email",
-      value: contactConfig?.supportEmail || "support@spendsmartsubscriptions.in",
-      href: `mailto:${contactConfig?.supportEmail || "support@spendsmartsubscriptions.in"}`,
+      value: contactConfig?.supportEmail || "contact@spendsmartsubscriptions.in",
+      href: `mailto:${contactConfig?.supportEmail || "contact@spendsmartsubscriptions.in"}`,
       color: "hover:border-emerald-500/30 hover:shadow-emerald-500/5",
       iconColor: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
       gradient: "from-emerald-500 to-teal-500",

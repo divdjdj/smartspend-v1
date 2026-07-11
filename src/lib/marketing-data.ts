@@ -6,7 +6,7 @@ import MarketingConfig, { IMarketingConfig } from '@/features/shared/model/marke
 export const DEFAULT_MARKETING_CONFIG = {
   contact: {
     whatsappNumber: "918770066995",
-    supportEmail: "support@spendsmartsubscriptions.in",
+    supportEmail: "contact@spendsmartsubscriptions.in",
     phoneNumber: "+91 8770066995",
     officeHours: "Mon–Sat, 10 AM – 8 PM IST",
   },
