@@ -79,13 +79,13 @@ export function ReferralProgramSection() {
                 <li className="flex items-start gap-3">
                   <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand" />
                   <span>
-                    Receive <strong>3 Months FREE</strong> on any subscription of your choice
+                    Receive <strong>3 Months FREE</strong> on a subscription from our exclusive rewards list.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand" />
                   <span>
-                    Can also be applied to your existing subscription as well
+                    Can also be applied to eligible existing subscriptions.
                   </span>
                 </li>
               </ul>

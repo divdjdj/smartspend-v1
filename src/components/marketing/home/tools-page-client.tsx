@@ -372,7 +372,7 @@ function ToolTile({
         rel="noreferrer"
         className="mt-auto inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-primary/20 bg-secondary px-1 py-0.5 sm:px-2.5 sm:py-1.5 text-[7.5px] min-[375px]:text-[8px] sm:text-[10px] font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground hover:border-transparent"
       >
-        Get subscription details
+        Get Subscription Details
         <ArrowRight className="h-2 w-2 sm:h-3 sm:w-3 shrink-0" />
       </a>
     </div>

@@ -25,8 +25,8 @@ export const DEFAULT_MARKETING_CONFIG = {
     },
     subscriptionReward: {
       title: "Subscription Reward",
-      desc1: "Receive 3 Months FREE on any subscription of your choice",
-      desc2: "Can also be applied to your existing subscription as well",
+      desc1: "Receive 3 Months FREE on a subscription from our exclusive rewards list.",
+      desc2: "Can also be applied to eligible existing subscriptions.",
     },
     bonusTitle: "Bonus for Your Referral",
     bonusDesc: "Your referral receives an additional ₹500 OFF on their purchase when they join through your unique referral link.",
