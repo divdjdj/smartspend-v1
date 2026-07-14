@@ -175,7 +175,8 @@ export async function POST(req: Request) {
     }
 
     const appUrl = process.env.NEXTAUTH_URL || 'http://localhost:3000';
-    const finalReferralLink = `${appUrl}/join/${user.referralCode || 'REF'}`;
+    const randomSuffix = Math.random().toString(36).substring(2, 6);
+    const finalReferralLink = `${appUrl}/?utm_id=${(user.referralCode || 'REF').toLowerCase()}-${randomSuffix}`;
 
     return NextResponse.json(
       {

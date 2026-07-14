@@ -153,13 +153,15 @@ export default function AdminInviteCodesPage() {
   }
 
   const handleCopyLink = useCallback((code: string) => {
-    const link = `${window.location.origin}/join/${code}`
+    const randomSuffix = Math.random().toString(36).substring(2, 6);
+    const link = `${window.location.origin}/?utm_id=${code.toLowerCase()}-${randomSuffix}`;
     navigator.clipboard.writeText(link)
     toast.success("Link copied to clipboard")
   }, [])
 
   const handleWhatsAppShare = useCallback((code: string) => {
-    const link = `${window.location.origin}/join/${code}`
+    const randomSuffix = Math.random().toString(36).substring(2, 6);
+    const link = `${window.location.origin}/?utm_id=${code.toLowerCase()}-${randomSuffix}`;
     const message = encodeURIComponent(`Here is the invite link: ${link}`)
     window.open(`https://wa.me/?text=${message}`, "_blank")
   }, [])

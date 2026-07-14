@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import ReferralTracker from "@/components/providers/referral-tracker";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -63,6 +64,7 @@ export default function RootLayout({
               {children}
             </TooltipProvider>
             <Toaster />
+            <ReferralTracker />
           </ThemeProvider>
         </AuthProvider>
       </body>
